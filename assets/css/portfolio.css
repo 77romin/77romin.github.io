@@ -97,6 +97,7 @@ img { display: block; max-width: 100%; }
 .experience-cover-logo .logo-programmers { transform: scale(1.35); }
 .experience-cover-logo .logo-roka { transform: scale(1.05); }
 .experience-cover-logo .logo-kwu { transform: scale(1.05); }
+.experience-cover-logo .logo-sk-hynix { height: 84px; }
 .cover-1 { background: linear-gradient(120deg,#2563eb,#60a5fa); }
 .cover-2 { background: linear-gradient(120deg,#7c3aed,#c084fc); }
 .cover-3 { background: linear-gradient(120deg,#059669,#34d399); }
