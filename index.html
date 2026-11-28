@@ -36,7 +36,7 @@ description: "사람을 이끌던 장교가, 이제 AI를 이끕니다. 개발�
       {% for activity in site.data.activities %}
       <article class="experience-card reveal">
         <div class="experience-cover experience-cover-logo">
-          <img class="{{ activity.logo_class }}" src="{{ activity.logo | relative_url }}" alt="" loading="lazy">
+          {% if activity.logo %}<img class="{{ activity.logo_class }}" src="{{ activity.logo | relative_url }}" alt="" loading="lazy">{% else %}<strong class="logo-text">{{ activity.label }}</strong>{% endif %}
         </div>
         <div class="experience-body">
           <p class="activity-org">{{ activity.organization }}</p>

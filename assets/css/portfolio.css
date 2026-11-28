@@ -299,3 +299,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .prose { padding: 28px 22px 34px; }
 }
 .credential-logo b { color: var(--text); font-size: 20px; font-weight: 750; }
+.logo-text { color: var(--text); font-size: 15px; font-weight: 750; letter-spacing: -.01em; white-space: nowrap; }
+.timeline-logo .logo-text { font-size: 10px; }
