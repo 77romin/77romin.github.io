@@ -9,11 +9,11 @@ description: "개발자로 성장하기 위해 이어 온 학습, 실험, 협업
   <article class="activity-card reveal">
     <div class="activity-card-top">
       <span>{{ activity.period }}</span>
-      <span class="activity-card-logo"><img src="{{ activity.logo | relative_url }}" alt="" loading="lazy"></span>
+      <span class="activity-card-logo">{% if activity.logo %}<img src="{{ activity.logo | relative_url }}" alt="" loading="lazy">{% else %}<strong class="logo-text">{{ activity.label }}</strong>{% endif %}</span>
     </div>
     <p class="activity-org">{{ activity.organization }}</p>
     <h2>{{ activity.title }}</h2>
-    <p>{{ activity.description }}{% if activity.link %} <a class="activity-link" href="{{ activity.link }}" target="_blank" rel="noopener">{{ activity.link_label | default: "자세히 보기" }} →</a>{% endif %}</p>
+    <p>{{ activity.description }}{% if activity.link %} <a class="activity-link" href="{{ activity.link }}"{% unless activity.link contains "/projects/" %} target="_blank" rel="noopener"{% endunless %}>{{ activity.link_label | default: "자세히 보기" }} →</a>{% endif %}</p>
     <ul class="tag-list">{% for tag in activity.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
   </article>
   {% endfor %}

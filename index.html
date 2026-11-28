@@ -1,21 +1,20 @@
 ---
-description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 배우는 개발자 김강민의 포트폴리오"
+description: "사람을 이끌던 장교가, 이제 AI를 이끕니다. 개발자 김강민의 포트폴리오"
 ---
 {% assign profile = site.data.profile %}
 
 <section class="profile-section" id="about">
   <div class="section-shell profile-grid">
     <div class="profile-copy reveal is-visible">
-      <span class="hello">안녕하세요</span>
+      <span class="hello">안녕하세요, {{ profile.name }}입니다</span>
       <h1>{{ profile.headline }}</h1>
-      <p>{{ profile.intro }}</p>
       <div class="contact-links">
         <a href="mailto:{{ profile.email }}">{% include icon-gmail.html %}{{ profile.email }}</a>
         <a href="{{ profile.github }}" target="_blank" rel="noreferrer">{% include icon-github.html %}GitHub</a>
       </div>
     </div>
     <div class="profile-image reveal is-visible">
-      <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }}의 일러스트 프로필" width="320" height="320">
+      <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }}의 프로필 사진" width="320" height="320">
     </div>
   </div>
 </section>
@@ -23,7 +22,6 @@ description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 �
 <section class="content-section" id="projects">
   <div class="section-shell">
     <div class="simple-heading reveal"><h2>대표 프로젝트</h2><a href="{{ '/projects/' | relative_url }}">전체 프로젝트 보기 →</a></div>
-    <p class="section-intro">현장에서 발견한 문제, 예상과 달랐던 실험, 함께 만든 서비스를 소개합니다.</p>
     <div class="project-grid">
       {% assign ordered_projects = site.projects | where_exp: 'project', 'project.home_order != nil' | sort: 'home_order' %}
       {% for project in ordered_projects %}{% include project-card.html project=project index=forloop.index %}{% endfor %}
@@ -38,7 +36,7 @@ description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 �
       {% for activity in site.data.activities %}
       <article class="experience-card reveal">
         <div class="experience-cover experience-cover-logo">
-          <img class="{{ activity.logo_class }}" src="{{ activity.logo | relative_url }}" alt="" loading="lazy">
+          {% if activity.logo %}<img class="{{ activity.logo_class }}" src="{{ activity.logo | relative_url }}" alt="" loading="lazy">{% else %}<strong class="logo-text">{{ activity.label }}</strong>{% endif %}
         </div>
         <div class="experience-body">
           <p class="activity-org">{{ activity.organization }}</p>
@@ -47,43 +45,6 @@ description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 �
           <div class="experience-footer"><span>{{ activity.period }}</span><span>{{ activity.tags | join: ' · ' }}</span></div>
         </div>
       </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="content-section muted-section" id="credentials">
-  <div class="section-shell">
-    <div class="simple-heading reveal"><h2>Certifications & Awards</h2></div>
-    <div class="credentials-layout">
-      <div>
-        <p class="credential-label">Certifications</p>
-        <div class="credential-list">
-          {% for item in site.data.credentials.certifications %}
-          <article class="credential-item credential-item-with-logo reveal"><span class="credential-logo"><img class="{{ item.logo_class }}" src="{{ item.logo | relative_url }}" alt="" loading="lazy"></span><div><strong>{{ item.name }}</strong><span>{{ item.detail }}</span></div><time>{{ item.date }}</time></article>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="credentials-side">
-        <div>
-          <p class="credential-label">Awards</p>
-          {% for item in site.data.credentials.awards %}<article class="credential-item reveal"><div><strong>{{ item.name }}</strong><span>{{ item.organization }}</span></div><time>{{ item.date }}</time></article>{% endfor %}
-        </div>
-        <div>
-          <p class="credential-label">Language</p>
-          <div class="language-list">{% for item in site.data.credentials.languages %}<span><strong>{{ item.name }}</strong>{{ item.level }}</span>{% endfor %}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="content-section" id="skills">
-  <div class="section-shell">
-    <div class="simple-heading reveal"><h2>Skills</h2></div>
-    <div class="skills-grid">
-      {% for skill_group in site.data.skills %}
-      <article class="skill-card reveal"><p>{{ skill_group.group }}</p><ul class="tech-badge-list">{% for item in skill_group.items %}<li>{% include tech-badge.html name=item %}</li>{% endfor %}</ul></article>
       {% endfor %}
     </div>
   </div>

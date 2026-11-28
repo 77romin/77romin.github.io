@@ -1,13 +1,21 @@
 - period: "2026.11"
   title: "SK하이닉스 AI 해커톤 2026 본선 진출"
   organization: "SK하이닉스"
-  description: "1차 AI 역량평가와 2차 AI 활용능력평가를 통과해 본선 진출자 200명에 선정됐습니다. Orchestrator·Planner·Generator·Reviewer·QA로 역할을 나눈 멀티 에이전트 워크플로를 직접 구축해 본선에서 Tech Lead로 운영했고, 기술 구현보다 문제 정의와 우선순위, 사용자가 신뢰할 수 있는 근거 제시가 AI 서비스의 가치를 좌우한다는 것을 배웠습니다."
+  description: "두 차례 평가를 통과해 본선 진출자 200명에 선정됐습니다. 역할을 나눈 멀티 에이전트 워크플로를 직접 만들어 본선에서 Tech Lead로 운영했습니다."
   tags: ["AI Agent", "Multi-Agent", "Hackathon"]
   label: "SK hynix"
   link: "https://letsgomin.com/2966/"
   link_label: "본선 후기 보기"
   logo: "/assets/img/organizations/sk-hynix.png"
   logo_class: "logo-sk-hynix"
+- period: "2026.10"
+  title: "N.O.V.A. 2026 의료 AI 에이전트 대회 예선 진출"
+  organization: "분당서울대학교병원 의료인공지능센터"
+  description: "가상 환자에게 질문하고 진찰해 진단을 내리는 AI 에이전트를 팀으로 만들어 예선에 참가했습니다."
+  tags: ["AI Agent", "Medical AI", "Competition"]
+  label: "N.O.V.A."
+  link: "/projects/meddb/"
+  link_label: "프로젝트 보기"
 - period: "2026.07 — Present"
   title: "SSAFY 16기"
   organization: "삼성 청년 SW·AI 아카데미"
@@ -27,8 +35,8 @@
 - period: "2020.03 — 2026.06"
   title: "대한민국 육군 대위"
   organization: "Republic of Korea Army"
-  description: "6년간 장교로 복무하며 다양한 구성원과 협업하고, 제한된 환경에서도 우선순위를 판단해 임무를 완수했습니다."
-  tags: ["Leadership", "Collaboration", "Execution"]
+  description: "6년간 장교로 복무했고 마지막 보직은 중대장이었습니다. 팀을 이끌고 작전을 계획하며, 정보가 부족한 상황에서 우선순위를 정해 임무를 끝냈습니다."
+  tags: ["Leadership", "Planning", "Execution"]
   label: "ROKA"
   logo: "/assets/img/organizations/republic-of-korea-army.jpg"
   logo_class: "logo-roka"

@@ -1,8 +1,10 @@
-- group: "Languages"
-  items: ["Java", "C++", "JavaScript", "Python", "Go", "SQL"]
-- group: "Frontend & Mobile"
-  items: ["SwiftUI", "SwiftData", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vue.js", "HTML5", "CSS3"]
+- group: "AI Agents & RAG"
+  items: ["RAG", "LangChain", "Spring AI", "Chroma", "BM25", "MCP", "Palantir Foundry"]
 - group: "Backend & Data"
   items: ["Spring Boot", "Spring Data JPA", "FastAPI", "MySQL", "PostgreSQL", "SQLite", "Supabase", "Docker"]
-- group: "AI & Analytics"
-  items: ["PyTorch", "TensorFlow", "scikit-learn", "LangChain", "RAG", "BM25", "Chroma", "Pandas", "NumPy"]
+- group: "Languages"
+  items: ["Java", "Python", "JavaScript", "Go", "C++", "SQL"]
+- group: "ML & Analytics"
+  items: ["PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy"]
+- group: "Frontend & Mobile"
+  items: ["Vue.js", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "SwiftUI", "SwiftData", "HTML5", "CSS3"]

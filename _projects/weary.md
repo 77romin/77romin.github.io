@@ -8,7 +8,7 @@ image: "https://raw.githubusercontent.com/77romin/weary/main/docs/images/weary-o
 image_alt: "!WEARy 개인 옷장 기능을 소개하는 온보딩 화면"
 image_fit: "contain"
 kind: "iOS · Fashion Platform"
-period: "2026"
+period: "2026.09"
 role: "iOS Developer"
 focus: "로컬 우선 데이터 · 온디바이스 비전 · 커뮤니티"
 summary: "매일의 착장을 기록하고 옷의 활용도 확인, 스타일 공유와 중고거래까지 연결하는 iOS 패션 플랫폼입니다."
