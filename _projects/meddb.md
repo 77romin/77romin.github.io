@@ -1,7 +1,6 @@
 ---
 title: "MedDB"
 order: -1
-home_order: 2
 featured: true
 monogram: "MD"
 accent: "blue"

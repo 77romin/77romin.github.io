@@ -1,7 +1,6 @@
 ---
 title: "Gospel Choir Practice"
 order: 6
-home_order: 1
 featured: true
 monogram: "GP"
 accent: "amber"

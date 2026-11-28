@@ -1,6 +1,7 @@
 ---
 title: "HERRAG"
 order: 3
+home_order: 3
 featured: true
 monogram: "HR"
 accent: "amber"

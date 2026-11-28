@@ -1,12 +1,12 @@
 ---
 title: "MapMates"
 order: 0
-home_order: 3
+home_order: 1
 featured: true
 monogram: "MM"
 accent: "amber"
-image: "https://raw.githubusercontent.com/77romin/mapmates/main/front/docs/screenshots/guide/06-main-explore.png"
-image_alt: "MapMates 지도 탐색과 주변 여행지 카드 화면"
+image: "/assets/img/projects/mapmates-explore.jpg"
+image_alt: "MapMates 지도 탐색: 장소 사진이 지도 위 핀으로 표시된 화면"
 kind: "Full-stack · Team Project"
 period: "2026.10"
 role: "Frontend / Backend Developer"

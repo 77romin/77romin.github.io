@@ -1,6 +1,7 @@
 ---
 title: "Minstock"
 order: 2
+home_order: 2
 featured: true
 monogram: "MS"
 accent: "blue"
