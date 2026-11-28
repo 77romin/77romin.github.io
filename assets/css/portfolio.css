@@ -298,3 +298,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .project-figure { margin-bottom: 40px; }
   .prose { padding: 28px 22px 34px; }
 }
+.credential-logo b { color: var(--text); font-size: 20px; font-weight: 750; }
