@@ -1,14 +1,13 @@
 ---
-description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 배우는 개발자 김강민의 포트폴리오"
+description: "사람을 이끌던 장교가, 이제 AI를 이끕니다. 개발자 김강민의 포트폴리오"
 ---
 {% assign profile = site.data.profile %}
 
 <section class="profile-section" id="about">
   <div class="section-shell profile-grid">
     <div class="profile-copy reveal is-visible">
-      <span class="hello">안녕하세요</span>
+      <span class="hello">안녕하세요, {{ profile.name }}입니다</span>
       <h1>{{ profile.headline }}</h1>
-      <p>{{ profile.intro }}</p>
       <div class="contact-links">
         <a href="mailto:{{ profile.email }}">{% include icon-gmail.html %}{{ profile.email }}</a>
         <a href="{{ profile.github }}" target="_blank" rel="noreferrer">{% include icon-github.html %}GitHub</a>
