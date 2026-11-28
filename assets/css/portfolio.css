@@ -263,3 +263,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; } }
+
+.activity-link { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; white-space: nowrap; }

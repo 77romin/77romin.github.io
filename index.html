@@ -43,7 +43,7 @@ description: "현장의 불편에서 질문을 찾고, 만들고 검증하며 �
         <div class="experience-body">
           <p class="activity-org">{{ activity.organization }}</p>
           <h3>{{ activity.title }}</h3>
-          <p>{{ activity.description }}</p>
+          <p>{{ activity.description }}{% if activity.link %} <a class="activity-link" href="{{ activity.link }}" target="_blank" rel="noopener">{{ activity.link_label | default: "자세히 보기" }} →</a>{% endif %}</p>
           <div class="experience-footer"><span>{{ activity.period }}</span><span>{{ activity.tags | join: ' · ' }}</span></div>
         </div>
       </article>
