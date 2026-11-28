@@ -24,7 +24,7 @@ description: "개발자 김강민의 경험, 일하는 방식, 기술 역량"
     <article class="timeline-row reveal">
       <time>{{ activity.period }}</time>
       <span class="timeline-logo"><img src="{{ activity.logo | relative_url }}" alt="" loading="lazy"></span>
-      <div><p>{{ activity.organization }}</p><h3>{{ activity.title }}</h3><span>{{ activity.description }}</span></div>
+      <div><p>{{ activity.organization }}</p><h3>{{ activity.title }}</h3><span>{{ activity.description }}{% if activity.link %} <a class="activity-link" href="{{ activity.link }}" target="_blank" rel="noopener">{{ activity.link_label | default: "자세히 보기" }} →</a>{% endif %}</span></div>
     </article>
     {% endfor %}
   </div>
