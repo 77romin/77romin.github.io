@@ -8,7 +8,7 @@ image: "https://raw.githubusercontent.com/77romin/CapstoneProject2019/master/REA
 image_alt: "Raspberry Pi와 YOLOv3를 이용한 지능형 교통 신호 전체 시스템 구성도"
 image_fit: "contain"
 kind: "Capstone · Computer Vision"
-period: "2019"
+period: "2019.11"
 role: "Team Developer"
 focus: "실시간 차량 인식과 신호 정책"
 summary: "Raspberry Pi와 YOLOv3 차량 인식을 이용해 교차로 대기 시간을 줄이는 지능형 교통 신호 캡스톤 프로젝트입니다."
