@@ -265,3 +265,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; } }
 
 .activity-link { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; white-space: nowrap; }
+
+/* 프로젝트 상세: 한 줄기로 읽히는 가운데 본문 */
+.section-narrow { width: min(calc(100% - 40px), 820px); }
+.project-hero { padding: 58px 0 44px; }
+.project-hero .back-link { margin-bottom: 44px; }
+.project-hero h1 { font-size: clamp(38px,5.4vw,56px); line-height: 1.1; }
+.project-lede { margin-top: 20px; }
+.project-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; padding: 20px 0; margin: 30px 0 0; background: none; border: 0; border-block: 1px solid var(--line); border-radius: 0; }
+.project-facts div { padding: 0; border: 0; }
+.project-hero-stack { margin-top: 22px; }
+.project-hero .stack-note { margin-top: 12px; }
+.project-hero .button-row { margin-top: 28px; }
+.project-figure { margin-block: 0 56px; }
+.project-figure img { width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+.project-figure img.project-image-contain { padding: 18px; background: var(--soft); }
+.case-section { grid-template-columns: minmax(0,1fr); gap: 10px; }
+.project-content-section > .section-narrow { padding-block: 56px; }
+.prose > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* 프로젝트 목록: 대표 3개 아래 한 줄 목록 */
+.project-list-heading { margin: 84px 0 18px; font-size: 22px; letter-spacing: -.03em; }
+.project-list { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.project-list a { display: grid; grid-template-columns: 210px minmax(0,1fr) auto; gap: 24px; align-items: baseline; padding: 17px 6px; border-bottom: 1px solid var(--line); transition: background .15s ease; }
+.project-list a:hover { background: var(--soft); }
+.project-list strong { font-size: 15.5px; letter-spacing: -.02em; }
+.project-list span { overflow: hidden; color: var(--muted); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.project-list em { color: var(--faint); font-size: 13px; font-style: normal; white-space: nowrap; }
+@media (max-width: 720px) {
+  .project-list a { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .project-list span { white-space: normal; }
+  .project-figure { margin-bottom: 40px; }
+  .prose { padding: 28px 22px 34px; }
+}

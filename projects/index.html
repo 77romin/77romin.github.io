@@ -3,5 +3,15 @@ title: Projects
 permalink: /projects/
 description: "김강민이 직접 설계하고 구현한 프로젝트"
 ---
-<header class="page-hero section-shell reveal is-visible"><p class="eyebrow">Projects</p><h1>문제에서 출발해<br>동작하는 결과까지.</h1><p>기술 이름보다 무엇을 해결했고, 어떤 선택을 했는지에 집중한 프로젝트입니다.</p></header>
-<section class="section-shell page-projects"><div class="project-grid project-grid-all">{% assign ordered_projects = site.projects | sort: 'order' %}{% for project in ordered_projects %}{% include project-card.html project=project index=forloop.index %}{% endfor %}</div></section>
+{% assign featured_projects = site.projects | where_exp: 'project', 'project.home_order != nil' | sort: 'home_order' %}
+{% assign other_projects = site.projects | where_exp: 'project', 'project.home_order == nil' | sort: 'order' %}
+<header class="page-hero section-shell reveal is-visible"><p class="eyebrow">Projects</p><h1>문제에서 출발해<br>동작하는 결과까지.</h1></header>
+<section class="section-shell page-projects">
+  <div class="project-grid project-grid-all">{% for project in featured_projects %}{% include project-card.html project=project index=forloop.index %}{% endfor %}</div>
+  <h2 class="project-list-heading">그 밖의 프로젝트</h2>
+  <ul class="project-list">
+    {% for project in other_projects %}
+    <li><a href="{{ project.url | relative_url }}"><strong>{{ project.title }}</strong><span>{{ project.summary }}</span><em>{{ project.period }}</em></a></li>
+    {% endfor %}
+  </ul>
+</section>
