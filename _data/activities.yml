@@ -1,7 +1,7 @@
 - period: "2026.11"
   title: "SK하이닉스 AI 해커톤 2026 본선 진출"
   organization: "SK하이닉스"
-  description: "1차 AI 역량평가와 2차 AI 활용능력평가를 통과해 본선 진출자 200명에 선정됐습니다. Orchestrator·Planner·Generator·Reviewer·QA로 역할을 나눈 멀티 에이전트 워크플로를 직접 구축해 본선에서 Tech Lead로 운영했고, 기술 구현보다 문제 정의와 우선순위, 사용자가 신뢰할 수 있는 근거 제시가 AI 서비스의 가치를 좌우한다는 것을 배웠습니다."
+  description: "두 차례 평가를 통과해 본선 진출자 200명에 선정됐습니다. 역할을 나눈 멀티 에이전트 워크플로를 직접 만들어 본선에서 Tech Lead로 운영했습니다."
   tags: ["AI Agent", "Multi-Agent", "Hackathon"]
   label: "SK hynix"
   link: "https://letsgomin.com/2966/"
