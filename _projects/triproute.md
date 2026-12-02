@@ -14,6 +14,38 @@ summary: "여행 동선을 직접 설계하고 지도에서 확인하며, 다른
 stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "PostgreSQL", "Google Maps API", "Vercel"]
 github: "https://github.com/77romin/trip-route"
 demo: "https://triproute.vercel.app/"
+case_summary:
+  title: "하루 동안 만들며 부딪힌 지도·데이터·배포 문제를 하나씩 풀었습니다."
+  outcomes:
+    - value: "1일"
+      label: "기획부터 배포까지"
+      note: "데이터베이스 설계 · UI 구현 · Vercel 배포"
+    - value: "5가지"
+      label: "이동 경로 방식"
+      note: "자동차 · 대중교통 · 자전거 · 도보 · 직선"
+    - value: "로그인 없이 체험"
+      label: "파리 4박 5일 데모"
+      note: "저장과 공개 범위 관리는 Google 로그인 후"
+  sections:
+    - title: "Troubleshooting"
+      points:
+        - "대중교통 모드에는 경유지 제한이 있어 여러 장소를 한 번에 경로로 계산할 수 없었습니다."
+        - "장소 순서를 바꾸면 목록과 지도의 경로가 서로 맞지 않았습니다."
+        - "useMemo가 조건부로 실행되어 React Hooks 순서 오류가 났습니다."
+        - "Supabase에 지역 컬럼이 빠져 있었고 스키마 캐시 오류가 났습니다."
+        - "배포한 뒤 500 오류와 로그인 실패가 발생했습니다."
+    - title: "해결 방법"
+      points:
+        - "<strong>경로 계산</strong> · 대중교통은 구간별로 나눠 계산하고, 계산할 수 없으면 직선으로 대체합니다."
+        - "<strong>목록과 지도 일치</strong> · 순서를 바꾸면 경로를 즉시 다시 계산합니다."
+        - "<strong>Hooks 순서</strong> · 조건부 useMemo 실행을 제거했습니다."
+        - "<strong>스키마</strong> · 누락된 지역 컬럼을 마이그레이션하고 스키마 캐시 오류를 해결했습니다."
+        - "<strong>배포 설정</strong> · Vercel 환경변수와 Supabase·Google OAuth 리디렉션을 정비했습니다."
+    - title: "나의 고민"
+      points:
+        - "<strong>무엇을 좋은 여행 계획으로 볼 것인가</strong> · 랭킹은 좋아요보다 복사 횟수를 우선하고, 동률일 때 좋아요 수를 비교합니다. 보기 좋은 계획보다 다음 여행의 출발점으로 다시 쓰인 계획을 위에 두었습니다."
+        - "<strong>로그인 전에 무엇을 보여줄 것인가</strong> · 로그인하지 않아도 데모 여행과 핵심 기능을 써 볼 수 있게 했습니다."
+        - "<strong>직선으로 대체한 경로</strong> · 직선은 실제 이동 경로가 아니라는 한계가 있습니다."
 ---
 ## 프로젝트 개요
 

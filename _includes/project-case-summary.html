@@ -16,7 +16,7 @@
     {% for section in case.sections %}
     <section class="case-section">
       <h3><span aria-hidden="true">0{{ forloop.index }}</span>{{ section.title }}</h3>
-      <p>{{ section.text }}</p>
+      {% if section.points %}<ul>{% for point in section.points %}<li>{{ point }}</li>{% endfor %}</ul>{% else %}<p>{{ section.text }}</p>{% endif %}
     </section>
     {% endfor %}
   </div>

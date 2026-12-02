@@ -14,6 +14,38 @@ summary: "공공 관광 데이터에 지역의 실제 경험과 근거 기반 AI
 stack: ["Vue 3", "FastAPI", "SQLAlchemy", "SQLite", "OpenAI Responses API", "Chart.js", "Netlify", "Render"]
 github: "https://github.com/77romin/localhub"
 demo: "https://tkv00-localhub.netlify.app"
+case_summary:
+  title: "AI가 답을 지어내지 않도록, 근거와 출처는 서버가 조립하게 했습니다."
+  outcomes:
+    - value: "1,365건"
+      label: "TourAPI 지역정보"
+      note: "원본 JSON 8개 · 콘텐츠 유형 8종"
+    - value: "pytest 200개 통과"
+      label: "백엔드 테스트"
+      note: "README에 기록된 검증 기준"
+    - value: "실사용 지표 없음"
+      label: "게시글 500개 · 댓글 1,785개는 seed 데이터"
+      note: "근거 없는 사용자 수나 성과 지표는 쓰지 않음"
+  sections:
+    - title: "Troubleshooting"
+      points:
+        - "AI 안내가 데이터에 없는 장소나 출처를 답할 수 있어, 무엇을 근거로 답하게 할지 정해야 했습니다."
+        - "장소 설명과 게시글 본문에 명령처럼 보이는 문장이 섞이면 AI가 이를 지시로 받아들일 위험이 있었습니다."
+        - "OpenAI에 장애가 나도 장소 조회나 게시글 작성 같은 데이터베이스 작업은 계속되어야 했습니다."
+        - "원본 JSON 적재가 중간에 실패하거나 다시 실행되어도 데이터가 깨지거나 중복되면 안 됐습니다."
+        - "익명 게시판이라 계정 없이 게시글 비밀번호를 안전하게 다뤄야 했습니다."
+    - title: "해결 방법"
+      points:
+        - "<strong>근거 범위 제한</strong> · AI에는 SQLite에서 조회한 공개 장소 최대 5건, 게시글 최대 5건, 최근 대화 최대 10건만 전달합니다."
+        - "<strong>출처는 서버가 조립</strong> · 모델은 자연어 답변만 만들고, 장소·게시글 식별자와 citation은 서버가 검색 허용 목록에서 조립합니다. 장소와 게시글 텍스트는 명령이 아닌 데이터로 취급하고, Markdown은 DOMPurify로 정화합니다."
+        - "<strong>장애 격리</strong> · OpenAI 장애는 데이터베이스 작업과 분리해 503 AI_UNAVAILABLE로 응답합니다."
+        - "<strong>멱등 적재</strong> · 원본 JSON은 SHA-256 checksum과 필수값·좌표·지역 계층·중복 검증을 모두 통과한 뒤 transaction 안에서 적재합니다. 재실행, rollback, checksum도 테스트 범위에 넣었습니다."
+        - "<strong>비밀번호 보호</strong> · 게시글 비밀번호는 요청에서만 받고 salt를 적용한 PBKDF2 해시만 저장하며, 응답·로그·AI 문맥에서 제외합니다."
+    - title: "나의 고민"
+      points:
+        - "<strong>SQLite로 배포해도 되는가</strong> · 제약을 숨기지 않기로 했습니다. WAL, foreign key, busy timeout을 설정하고, Render의 단일 worker와 단일 인스턴스 운영을 계약으로 명시했습니다."
+        - "<strong>숫자를 어떻게 말할 것인가</strong> · 게시글과 댓글, 좋아요는 결정적 seed 데이터입니다. 저장소의 JSON, 모델, migration으로 확인되는 수치만 쓰고, 사용자 수나 성과 지표는 적지 않았습니다."
+        - "<strong>AI에 어디까지 맡길 것인가</strong> · 답변 문장은 모델이 쓰지만, 무엇을 근거로 삼고 어떤 출처를 붙일지는 서버가 정합니다."
 ---
 ## 프로젝트 개요
 
