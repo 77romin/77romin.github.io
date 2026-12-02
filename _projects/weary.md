@@ -14,6 +14,37 @@ focus: "로컬 우선 데이터 · 온디바이스 비전 · 커뮤니티"
 summary: "매일의 착장을 기록하고 옷의 활용도 확인, 스타일 공유와 중고거래까지 연결하는 iOS 패션 플랫폼입니다."
 stack: ["SwiftUI", "SwiftData", "AVFoundation", "Apple Vision", "MapKit", "Supabase", "PostgreSQL", "Realtime"]
 github: "https://github.com/77romin/weary"
+case_summary:
+  title: "개인 옷장은 기기에 두고, 공개하기로 한 것만 서버로 보냅니다."
+  outcomes:
+    - value: "기기 내 보관"
+      label: "개인 옷장 · 비공개 착장"
+      note: "SwiftData"
+    - value: "온디바이스 처리"
+      label: "착장 후보 추천"
+      note: "사진과 특징값을 서버로 보내지 않음"
+    - value: "정확도 미검증"
+      label: "추천은 가벼운 PoC"
+      note: "동의받은 별도 데이터셋으로 검증 필요"
+  sections:
+    - title: "Troubleshooting"
+      points:
+        - "옷장과 착장 사진은 개인적인 데이터인데, 커뮤니티와 중고거래에는 서버가 필요했습니다. 어디까지 서버로 보낼지 경계를 정해야 했습니다."
+        - "촬영한 착장을 옷장의 옷과 연결해야 했지만, 사진을 서버로 보내지 않고 처리해야 했습니다."
+        - "피드, 매물, 채팅은 여러 사용자가 함께 쓰므로 접근 권한과 데이터 무결성을 앱 코드에만 맡길 수 없었습니다."
+        - "커뮤니티와 거래를 열면 신고, 차단, 탈퇴 같은 운영 흐름이 함께 필요했습니다."
+    - title: "해결 방법"
+      points:
+        - "<strong>로컬 우선 저장</strong> · 옷, 구매 정보, 비공개 착장, 착용 통계는 SwiftData에, 피드와 마켓 조회 결과는 로컬 캐시에 둡니다. 사용자가 공개하기로 한 게시물·매물·채팅만 Supabase로 보냅니다."
+        - "<strong>온디바이스 추천</strong> · Apple Vision 특징값과 인체 포즈로 머리·상체·하체·발·가방 위치를 잡아 카테고리를 보수적으로 고르고, 최종 후보는 사용자가 확정합니다."
+        - "<strong>서버에서 권한 집행</strong> · Supabase Auth와 PostgreSQL RLS·RPC·Trigger로 사용자별 접근 권한과 무결성을 서버에서 지킵니다."
+        - "<strong>운영 흐름</strong> · 신고·차단, 콘텐츠 숨김, 기간 제한과 정지, 이의 제기, 탈퇴 시 데이터 삭제를 제품 범위에 넣었습니다."
+        - "<strong>검증</strong> · Swift Testing과 XCTest, Supabase 실서버 통합 테스트로 핵심 동작을 확인합니다."
+    - title: "나의 고민"
+      points:
+        - "<strong>추천을 얼마나 믿어도 되는가</strong> · 지금 방식은 범용 의류 탐지 모델이 아닌 가벼운 PoC이고, 실제 정확도는 검증하지 못했습니다. 그래서 자동으로 확정하지 않고 사용자가 고르게 했습니다."
+        - "<strong>오프라인에서 어디까지 되어야 하는가</strong> · 네트워크가 없어도 개인 옷장과 착장은 쓸 수 있지만, 공개 피드와 거래는 서버 연결이 필요합니다."
+        - "<strong>아직 남은 것</strong> · 소셜 로그인은 진입 화면까지만 있고, 공급자별 운영 설정은 따로 마쳐야 합니다."
 ---
 ## 제품 개요
 

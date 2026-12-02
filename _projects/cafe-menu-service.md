@@ -14,6 +14,36 @@ summary: "고객의 메뉴 주문부터 관리자의 상품·주문·재고 운�
 stack: ["Java 25", "Spring Boot 4", "Spring Data JPA", "Next.js 16", "React 19", "TypeScript", "MySQL 8.4", "Docker", "SSE"]
 github: "https://github.com/77romin/NBE10-12-1-Team5"
 video: "https://www.youtube.com/watch?v=1s7iyjXlGFQ"
+case_summary:
+  title: "화면을 연동하다 발견한 매출·주문 합계 오류를, 서버 집계 기준까지 추적해 수정했습니다."
+  outcomes:
+    - value: "주문 생성일 → 배송일"
+      label: "매출 집계 기준"
+      note: "일별·월별 쿼리 2개 수정 · PR #63"
+    - value: "삭제 품목 제외"
+      label: "주문 합계 계산"
+      note: "소프트 삭제 품목을 합산에서 제외 · PR #65"
+    - value: "PR 12건 병합"
+      label: "본인 작성 PR"
+      note: "팀 전체 병합 PR 44건"
+  sections:
+    - title: "Troubleshooting"
+      points:
+        - "오후 2시를 기준으로 배송일이 갈리는 서비스인데, 일별·월별 매출이 주문 생성일 기준으로 집계되어 배송 기준 매출과 차트가 어긋났습니다."
+        - "주문상품은 deleteDate로 소프트 삭제하는데, 합계 계산이 삭제된 품목까지 더해 품목을 지워도 주문 합계에 금액이 남았습니다."
+        - "백엔드 4명이 도메인별로 병렬 개발하면서 API 경로와 엔티티 변경이 화면과 자주 어긋났습니다."
+    - title: "해결 방법"
+      points:
+        - "<strong>집계 기준 수정 (PR #63)</strong> · 일별·월별 매출 JPQL의 select, group by, order by를 deliveryDate 기준으로 바꿨습니다."
+        - "<strong>검증 데이터</strong> · 4~6월 주문 초기 데이터를 추가해 월 경계 집계를 화면과 대조했습니다. 매출 차트의 막대를 누르면 세부 주문이 모달로 열려, 집계 값과 근거를 같은 화면에서 확인할 수 있습니다."
+        - "<strong>합계 수정 (PR #65)</strong> · 주문 금액을 합산하기 전에 deleteDate == null 필터를 적용했습니다."
+        - "<strong>계약 맞추기 (PR #46)</strong> · 변경된 API와 엔티티를 화면에 반영하고, 컨트롤러 매핑 경로와 CORS 설정을 수정했습니다."
+        - "<strong>협업</strong> · 프론트 담당이면서 백엔드 코드 리뷰와 일정 조율을 맡아, 화면과 API의 불일치를 PR 단위로 정리했습니다."
+    - title: "나의 고민"
+      points:
+        - "<strong>눈으로 대조한 것으로 충분한가</strong> · 집계 수정은 초기 데이터와 화면을 대조해 확인했고, 자동 테스트는 추가하지 못했습니다. 이후 프로젝트에서는 규칙을 단위 테스트로 고정했습니다(HERRAG 53개, MapMates 26개)."
+        - "<strong>화면에서 해결한 것과 서버에서 해결해야 할 것</strong> · 관리자 목록의 페이지네이션은 받은 배열을 잘라 보여주는 방식이고, 서버 페이지네이션이 아닙니다."
+        - "<strong>어디까지가 내 기여인가</strong> · 사용자·주문·상품 도메인과 SSE 알림 서버는 팀원이 구현했습니다. 제 기여는 화면 전체와 위 서버 수정, 코드 리뷰로 구분해 적었습니다. 학습용 프로젝트라 실사용자 운영은 없습니다."
 ---
 ## 프로젝트 개요
 
