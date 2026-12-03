@@ -29,6 +29,26 @@ case_summary:
     - value: "0.900 → 1.000"
       label: "ContextRecall · 규정 질의응답 실험"
       note: "10문항 × 조건별 3회 RAGAS 평균 · 팀 공동 성과"
+  flows:
+    - title: "응답을 검증하는 구조"
+      note: "진한 칸이 서버가 결정하는 지점"
+      rows:
+        - label: "단순 RAG라면"
+          tone: "before"
+          steps:
+            - { t: "사용자 입력", d: "대사 · 행동" }
+            - { t: "벡터 DB", d: "모든 문서 한 공간 · Dense 검색만" }
+            - { t: "LLM 응답", d: "답변 + ‘장면 완료’ 표시 · 근거 확인 없음" }
+            - { t: "세션 상태", d: "LLM 표시를 그대로 반영", tone: "out" }
+        - label: "HERRAG"
+          tone: "after"
+          steps:
+            - { t: "입력", d: "현재 장면 + 사용자 입력" }
+            - { t: "하이브리드 검색", d: "pack_id 격리 · Dense 8 · BM25 8 · RRF 상위 4", tone: "key" }
+            - { t: "LLM 근거 판단", d: "supported · contradiction · unspecified" }
+            - { t: "서버 검증", d: "인용문 실존 확인 · 장면 조건 · 조기 결말 차단 · 실패 시 1회 재생성", tone: "key" }
+            - { t: "세션 상태", d: "검증을 통과했을 때만 진행·기억 갱신", tone: "out" }
+      caption: "전이 규칙은 실제 AI를 호출하지 않는 테스트 53개로 고정했습니다. 근거 판단 자체는 LLM이 하므로 오판할 수 있습니다."
   sections:
     - title: "Troubleshooting"
       points:

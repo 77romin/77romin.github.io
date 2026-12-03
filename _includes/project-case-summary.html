@@ -4,6 +4,7 @@
     <p class="mini-label">프로젝트 이야기</p>
     <h2 id="case-summary-title">{{ case.title }}</h2>
   </div>
+  {% if case.scope %}<div class="case-scope">{% for item in case.scope %}<p><strong>{{ item.label }}</strong> · {{ item.text }}</p>{% endfor %}</div>{% endif %}
   <dl class="case-outcomes">
     {% for outcome in case.outcomes %}
     <div>
@@ -12,6 +13,19 @@
     </div>
     {% endfor %}
   </dl>
+  {% for flow in case.flows %}
+  <figure class="case-flow">
+    <figcaption><strong>{{ flow.title }}</strong>{% if flow.note %}<span>{{ flow.note }}</span>{% endif %}</figcaption>
+    {% for row in flow.rows %}
+    <div class="flow-row flow-{{ row.tone | default: 'neutral' }}">
+      <p class="flow-label">{{ row.label }}</p>
+      <ol class="flow-steps">{% for step in row.steps %}<li{% if step.tone %} class="flow-{{ step.tone }}"{% endif %}><strong>{{ step.t }}</strong>{% if step.d %}<span>{{ step.d }}</span>{% endif %}</li>{% endfor %}</ol>
+    </div>
+    {% endfor %}
+    {% if flow.table %}<div class="case-table-wrap"><table class="case-table"><thead><tr>{% for cell in flow.table.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead><tbody>{% for tr in flow.table.rows %}<tr>{% for cell in tr %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
+    {% if flow.caption %}<p class="case-flow-caption">{{ flow.caption }}</p>{% endif %}
+  </figure>
+  {% endfor %}
   <div class="case-sections">
     {% for section in case.sections %}
     <section class="case-section">

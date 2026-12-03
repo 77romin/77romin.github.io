@@ -26,6 +26,23 @@ case_summary:
     - value: "정확도 미검증"
       label: "추천은 가벼운 PoC"
       note: "동의받은 별도 데이터셋으로 검증 필요"
+  flows:
+    - title: "데이터가 머무는 곳"
+      note: "진한 칸이 경계를 지키는 지점"
+      rows:
+        - label: "기기 안"
+          tone: "neutral"
+          steps:
+            - { t: "옷 · 비공개 착장 · 착용 통계", d: "SwiftData에 보관" }
+            - { t: "착장 후보 추천", d: "Apple Vision 특징값·인체 포즈 · 온디바이스", tone: "key" }
+            - { t: "사용자가 후보 확정", d: "자동으로 확정하지 않음", tone: "out" }
+        - label: "서버"
+          tone: "after"
+          steps:
+            - { t: "공개하기로 한 것만 전송", d: "게시물 · 매물 · 채팅" }
+            - { t: "Supabase", d: "Auth · PostgreSQL RLS·RPC·Trigger로 권한 집행", tone: "key" }
+            - { t: "피드 · 마켓 · 채팅", d: "조회 결과는 로컬 캐시", tone: "out" }
+      caption: "추천은 가벼운 PoC이고 실제 정확도는 검증하지 못했습니다."
   sections:
     - title: "Troubleshooting"
       points:

@@ -9,7 +9,7 @@ image: "/assets/img/projects/mapmates-explore.jpg"
 image_alt: "MapMates 지도 탐색: 장소 사진이 지도 위 핀으로 표시된 화면"
 kind: "Full-stack · Team Project"
 period: "2026.11"
-role: "Frontend / Backend Developer"
+role: "2인 팀 · 경로·AI 담당"
 focus: "AI 코스 추천 · 동선 최적화 · 지도 탐색"
 summary: "지도에서 찾은 장소로 여행 계획을 세우고 동행을 구하는 서비스입니다. AI 추천을 장소 목록에서 하루 일정으로 바꿨습니다."
 stack: ["Java", "Spring Boot 4", "Spring AI", "MyBatis", "MySQL", "Vue 3", "Vite", "FastAPI", "Chroma", "RAG", "Kakao Maps API", "TourAPI"]
@@ -27,6 +27,31 @@ case_summary:
     - value: "26개 통과"
       label: "코스 편성 규칙 단위 테스트"
       note: "AI의 장소 선택은 검증 범위 밖"
+  scope:
+    - label: "내 담당 (README 역할표 기준 경로·AI)"
+      text: "지도 탐색·플랜 보드·동선 최적화, 외부 API(OSRM·날씨 등) 연동, Spring AI 코스 추천·RAG 서버, DB 설계·백엔드 구조, 조회수 24시간 중복 방지."
+    - label: "팀원 담당"
+      text: "회원·게시판·JWT 인증."
+  flows:
+    - title: "AI 코스 추천 구조 · 전과 후"
+      note: "칸 수는 보통 밀도 1박 2일의 하루 기준"
+      rows:
+        - label: "개선 전"
+          tone: "before"
+          steps:
+            - { t: "AI가 장소를 직접 고름", d: "관광 데이터에서 선택" }
+            - { t: "전체 8곳 상한", d: "일수가 늘수록 하루가 얇아짐" }
+            - { t: "날짜 배치·방문 순서", d: "사용자가 직접" }
+            - { t: "하루에 다닐 수 없는 코스", d: "볼거리 3곳 · 식사 1끼", tone: "out" }
+        - label: "개선 후"
+          tone: "after"
+          steps:
+            - { t: "AI (Spring AI)", d: "조건 정리 · 추천 문장" }
+            - { t: "Tool 호출 · 서버", d: "등록된 장소만 조회" }
+            - { t: "규칙 편성", d: "오전·점심·오후·저녁 틀 · 직선 25km 초과 시 재배치", tone: "key" }
+            - { t: "동선 최적화", d: "12곳 이하 Held-Karp DP · 초과 시 최근접 이웃+2-opt", tone: "key" }
+            - { t: "날짜별 방문 순서", d: "볼거리 5곳 · 식사 2끼", tone: "out" }
+      caption: "하루 볼거리 3 → 5곳 · 식사 1 → 2끼 · 편성 규칙 단위 테스트 26개 통과. 수치는 편성 규칙에서 계산한 값이고, AI가 고르는 장소의 품질은 검증하지 못했습니다."
   sections:
     - title: "Troubleshooting"
       points:
@@ -46,6 +71,7 @@ case_summary:
         - "<strong>AI에게 어디까지 맡길 것인가</strong> · 고르는 일을 맡기자 추천은 다양해졌지만, 하루에 다닐 수 있는 일정인지는 AI가 챙기지 않았습니다. 그래서 고르는 일은 AI에게 두고, 거리와 순서 같은 제약은 규칙으로 옮겼습니다."
         - "<strong>눈으로 확인한 규칙을 믿어도 되는가</strong> · 규칙을 눈으로만 확인하던 동안에는 넣었다고 생각한 카페 구분이 실제로는 없다는 것을 뒤늦게 알았습니다. 테스트를 붙인 뒤로는 규칙을 바꾸면 무엇이 달라지는지 바로 확인합니다. 다만 수치는 편성 규칙에서 계산한 값이고, AI가 실제로 고르는 장소의 품질은 검증하지 못했습니다."
         - "<strong>서버가 여러 대가 되면</strong> · 조회 기록과 경로 캐시가 서버 메모리에 있어 재시작하면 초기화됩니다. 서버가 늘어나면 Redis 같은 공용 저장소가 필요합니다."
+        - "<strong>어디까지가 내 기여인가</strong> · 2인 팀에서 README 역할표 기준으로 경로·AI를 맡았습니다. 지도 탐색, 플랜 보드, 동선 최적화, 외부 API(OSRM·날씨 등) 연동, Spring AI 코스 추천과 RAG 서버, DB 설계와 백엔드 구조, 조회수 중복 방지가 제 범위입니다. 회원·게시판·JWT 인증은 팀원이 구현했습니다."
         - "<strong>아직 남은 것</strong> · AI 코스의 이동 거리는 직선 기준이고, 카페와 음식점을 구분하지 않으며, 컨트롤러·DAO 통합 테스트는 작성하지 못했습니다."
 ---
 

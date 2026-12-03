@@ -8,7 +8,7 @@ image: "https://img.youtube.com/vi/1s7iyjXlGFQ/0.jpg"
 image_alt: "카페 메뉴 관리 서비스 시연 영상 썸네일"
 kind: "Full-stack · Team Project"
 period: "2026.06"
-role: "Frontend Lead / Project Coordinator"
+role: "5인 팀 · Frontend Lead · 조율"
 focus: "고객 주문 · 관리자 운영 · 실시간 상태 반영"
 summary: "고객의 메뉴 주문부터 관리자의 상품·주문·재고 운영까지 하나의 흐름으로 연결한 카페 메뉴 관리 서비스입니다."
 stack: ["Java 25", "Spring Boot 4", "Spring Data JPA", "Next.js 16", "React 19", "TypeScript", "MySQL 8.4", "Docker", "SSE"]
@@ -26,6 +26,69 @@ case_summary:
     - value: "PR 12건 병합"
       label: "본인 작성 PR"
       note: "팀 전체 병합 PR 44건"
+  scope:
+    - label: "내 담당"
+      text: "Frontend Lead이자 프로젝트 조율. 고객·관리자 화면 설계와 구현, 매출·합계 서버 수정, 백엔드 코드 리뷰, 시연 영상."
+    - label: "팀원 담당"
+      text: "사용자·주문·상품 도메인, SSE 알림 서버."
+  flows:
+    - title: "집계와 합계를 바꾼 지점"
+      note: "오후 2시 이후 주문은 다음 날 배송"
+      rows:
+        - label: "매출 수정 전"
+          tone: "before"
+          steps:
+            - { t: "주문", d: "오후 2시 이후 → 다음 날 배송" }
+            - { t: "매출 JPQL", d: "group by 주문 생성일" }
+            - { t: "주문한 날로 집계", d: "배송 기준 매출과 어긋남", tone: "out" }
+        - label: "매출 수정 후"
+          tone: "after"
+          steps:
+            - { t: "주문", d: "오후 2시 이후 → 다음 날 배송" }
+            - { t: "매출 JPQL · PR #63", d: "집계 기준을 deliveryDate로", tone: "key" }
+            - { t: "배송일로 집계", d: "막대 클릭 → 세부 주문", tone: "out" }
+        - label: "합계 수정 전"
+          tone: "before"
+          steps:
+            - { t: "품목 삭제", d: "deleteDate로 소프트 삭제" }
+            - { t: "합계 계산", d: "삭제한 품목까지 합산" }
+            - { t: "금액이 남음", d: "지운 품목 금액이 주문 합계에 포함", tone: "out" }
+        - label: "합계 수정 후"
+          tone: "after"
+          steps:
+            - { t: "품목 삭제", d: "deleteDate로 소프트 삭제" }
+            - { t: "합계 계산 · PR #65", d: "deleteDate == null인 품목만 합산", tone: "key" }
+            - { t: "삭제 품목 제외", d: "남은 품목 금액만 주문 합계에 포함", tone: "out" }
+    - title: "화면과 API 계약을 맞춘 지점"
+      note: "코드 리뷰에서 발견 · 백엔드 4명 병렬 개발"
+      rows:
+        - label: "경로 수정 전"
+          tone: "before"
+          steps:
+            - { t: "화면 요청", d: "/orders" }
+            - { t: "서버 매핑", d: "/order" }
+            - { t: "경로 충돌", d: "팀 컨벤션과 다르게 섞임", tone: "out" }
+        - label: "경로 수정 후"
+          tone: "after"
+          steps:
+            - { t: "컨벤션 확인", d: "리뷰에서 발견" }
+            - { t: "경로 통일", d: "/order로 맞춤", tone: "key" }
+            - { t: "호출 정상화", d: "화면·서버 같은 경로", tone: "out" }
+        - label: "상태 수정 전"
+          tone: "before"
+          steps:
+            - { t: "두 가지 주문 상태가 공존", d: "주문 · 배달 · 완료 · 취소 / 결제완료 · 주문확인 · 배달중 · 배달완료 · 주문취소", tone: "out" }
+        - label: "상태 수정 후"
+          tone: "after"
+          steps:
+            - { t: "하나의 상태 흐름으로 통일", d: "결제완료 → 주문확인 → 배달중 → 배달완료 / 주문취소", tone: "key" }
+    - title: "결과"
+      table:
+        head: ["항목", "수정 전", "수정 후"]
+        rows:
+          - ["일별·월별 매출", "주문 생성일 기준", "배송일(deliveryDate) 기준"]
+          - ["주문 합계", "삭제한 품목 금액이 남음", "삭제 품목 제외"]
+          - ["집계 근거 확인", "합계 숫자만 표시", "막대 클릭 시 세부 주문 모달"]
   sections:
     - title: "Troubleshooting"
       points:
@@ -38,7 +101,7 @@ case_summary:
         - "<strong>검증 데이터</strong> · 4~6월 주문 초기 데이터를 추가해 월 경계 집계를 화면과 대조했습니다. 매출 차트의 막대를 누르면 세부 주문이 모달로 열려, 집계 값과 근거를 같은 화면에서 확인할 수 있습니다."
         - "<strong>합계 수정 (PR #65)</strong> · 주문 금액을 합산하기 전에 deleteDate == null 필터를 적용했습니다."
         - "<strong>계약 맞추기 (PR #46)</strong> · 변경된 API와 엔티티를 화면에 반영하고, 컨트롤러 매핑 경로와 CORS 설정을 수정했습니다."
-        - "<strong>협업</strong> · 프론트 담당이면서 백엔드 코드 리뷰와 일정 조율을 맡아, 화면과 API의 불일치를 PR 단위로 정리했습니다."
+        - "<strong>협업</strong> · 프론트 담당이면서 백엔드 코드 리뷰와 일정 조율을 맡아, 화면과 API의 불일치를 PR 단위로 정리했습니다. 컨벤션과 다르게 /orders와 /order가 섞여 충돌하던 경로를 /order로 맞췄고, 서로 다르게 관리되던 주문 상태(주문·배달·완료·취소)를 결제완료 → 주문확인 → 배달중 → 배달완료 / 주문취소 흐름 하나로 통일했습니다."
     - title: "나의 고민"
       points:
         - "<strong>눈으로 대조한 것으로 충분한가</strong> · 집계 수정은 초기 데이터와 화면을 대조해 확인했고, 자동 테스트는 추가하지 못했습니다. 이후 프로젝트에서는 규칙을 단위 테스트로 고정했습니다(HERRAG 53개, MapMates 26개)."
@@ -47,7 +110,7 @@ case_summary:
 ---
 ## 프로젝트 개요
 
-고객의 메뉴 탐색과 주문부터 관리자의 상품·주문·계정·통계 운영까지 연결한 5인 팀 풀스택 프로젝트입니다. 2026년 6월 4일부터 11일까지 8일 동안 개발했으며, 프론트엔드 설계와 구현, 백엔드 코드 리뷰와 품질 관리, 프로젝트 총괄과 시연 영상 제작을 담당했습니다.
+고객의 메뉴 탐색과 주문부터 관리자의 상품·주문·계정·통계 운영까지 연결한 5인 팀(프론트 1 · 백엔드 4) 풀스택 프로젝트입니다. 2026년 6월 4일부터 11일까지 8일 동안 개발했으며, 프론트엔드 설계와 구현, 백엔드 코드 리뷰와 품질 관리, 프로젝트 총괄과 시연 영상 제작을 담당했습니다.
 
 ## 고객과 관리자 기능
 

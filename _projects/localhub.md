@@ -8,7 +8,7 @@ image: "https://raw.githubusercontent.com/77romin/localhub/main/docs/images/loca
 image_alt: "LocalHub 홈의 지역 탐색과 Local Pulse 화면"
 kind: "Full-stack · AI"
 period: "2026.09"
-role: "Full-stack Developer"
+role: "3인 팀 · 개발 담당"
 focus: "지역 탐색 · 커뮤니티 · 근거 기반 AI"
 summary: "공공 관광 데이터에 지역의 실제 경험과 근거 기반 AI 안내를 연결한 대전·충청 로컬 커뮤니티입니다."
 stack: ["Vue 3", "FastAPI", "SQLAlchemy", "SQLite", "OpenAI Responses API", "Chart.js", "Netlify", "Render"]
@@ -26,6 +26,37 @@ case_summary:
     - value: "실사용 지표 없음"
       label: "게시글 500개 · 댓글 1,785개는 seed 데이터"
       note: "근거 없는 사용자 수나 성과 지표는 쓰지 않음"
+  scope:
+    - label: "내 담당"
+      text: "개발. 데이터 적재, 커뮤니티, AI 안내의 근거·출처 경계."
+    - label: "팀원 담당"
+      text: "배포(Netlify·Render)."
+  flows:
+    - title: "근거·출처·장애의 경계"
+      note: "진한 칸이 서버가 정하는 경계"
+      rows:
+        - label: "데이터 적재"
+          tone: "neutral"
+          steps:
+            - { t: "TourAPI 원본", d: "JSON 8개" }
+            - { t: "검증", d: "SHA-256 checksum · 필수값·좌표·지역 계층·중복", tone: "key" }
+            - { t: "transaction 적재", d: "실패 시 rollback · 재실행해도 멱등", tone: "key" }
+            - { t: "SQLite", d: "지역정보 1,365건", tone: "out" }
+        - label: "AI 안내"
+          tone: "after"
+          steps:
+            - { t: "사용자 질문" }
+            - { t: "SQLite 조회만 입력", d: "장소 ≤5 · 게시글 ≤5 · 최근 대화 ≤10", tone: "key" }
+            - { t: "OpenAI", d: "자연어 답변만 · 장소·게시글 글은 데이터로 취급" }
+            - { t: "출처는 서버가 조립", d: "허용 목록의 식별자·citation · Markdown은 DOMPurify", tone: "key" }
+            - { t: "답변 + 출처", tone: "out" }
+        - label: "AI 장애"
+          tone: "before"
+          steps:
+            - { t: "OpenAI 장애", tone: "out" }
+            - { t: "AI 안내만 분리", d: "503 AI_UNAVAILABLE" }
+            - { t: "나머지는 계속", d: "장소 조회·게시글 작성 등 DB 작업", tone: "plain" }
+      caption: "백엔드 pytest 200개 통과(README 기준) · 재실행·rollback·checksum도 테스트 범위. 답변 문장 자체의 정확성은 보장하지 않습니다."
   sections:
     - title: "Troubleshooting"
       points:
@@ -45,7 +76,8 @@ case_summary:
       points:
         - "<strong>SQLite로 배포해도 되는가</strong> · 제약을 숨기지 않기로 했습니다. WAL, foreign key, busy timeout을 설정하고, Render의 단일 worker와 단일 인스턴스 운영을 계약으로 명시했습니다."
         - "<strong>숫자를 어떻게 말할 것인가</strong> · 게시글과 댓글, 좋아요는 결정적 seed 데이터입니다. 저장소의 JSON, 모델, migration으로 확인되는 수치만 쓰고, 사용자 수나 성과 지표는 적지 않았습니다."
-        - "<strong>AI에 어디까지 맡길 것인가</strong> · 답변 문장은 모델이 쓰지만, 무엇을 근거로 삼고 어떤 출처를 붙일지는 서버가 정합니다."
+        - "<strong>어디까지가 내 기여인가</strong> · 3인 팀에서 개발을 맡았습니다. 데이터 적재, 커뮤니티, AI 안내의 근거·출처 경계가 제 범위이고, Netlify·Render 배포는 팀원이 담당했습니다."
+        - "<strong>AI에 어디까지 맡길 것인가</strong> · 답변 문장은 모델이 쓰지만, 무엇을 근거로 삼고 어떤 출처를 붙일지는 서버가 정합니다. 그래서 문장 내용의 정확성까지 보장하지는 않습니다."
 ---
 ## 프로젝트 개요
 

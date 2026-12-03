@@ -8,8 +8,8 @@ image: "https://raw.githubusercontent.com/77romin/CapstoneProject2019/master/REA
 image_alt: "Raspberry Pi와 YOLOv3를 이용한 지능형 교통 신호 전체 시스템 구성도"
 image_fit: "contain"
 kind: "Capstone · Computer Vision"
-period: "2019.11"
-role: "Team Developer"
+period: "2019.07 – 2019.11"
+role: "3인 팀 · 라벨링·학습·Pi·시연"
 focus: "실시간 차량 인식과 신호 정책"
 summary: "Raspberry Pi와 YOLOv3 차량 인식을 이용해 교차로 대기 시간을 줄이는 지능형 교통 신호 캡스톤 프로젝트입니다."
 stack: ["Java", "Python", "C#", "YOLOv3", "OpenCV", "imagezmq", "Raspberry Pi", "Unity"]
@@ -28,6 +28,30 @@ case_summary:
     - value: "시뮬레이션 검증"
       label: "Unity 교차로 환경"
       note: "실제 도로에서 검증한 것은 아님"
+  scope:
+    - label: "내 담당"
+      text: "데이터 라벨링, YOLOv3 학습, Raspberry Pi 설정과 영상 전송, 시연·발표."
+    - label: "팀원 담당"
+      text: "Java 신호 정책 서버, Unity 시뮬레이션."
+  flows:
+    - title: "시스템 흐름과 학습 데이터"
+      note: "진한 칸이 내 담당, 점선 칸은 팀원 담당"
+      rows:
+        - label: "시스템 흐름"
+          tone: "after"
+          steps:
+            - { t: "Unity 교차로", d: "시뮬레이션 화면", tone: "team" }
+            - { t: "Pi 카메라", d: "촬영 · imagezmq 실시간 전송", tone: "key" }
+            - { t: "인식용 컴퓨터", d: "YOLOv3·OpenCV · 영역별 차량 수", tone: "key" }
+            - { t: "신호 정책 서버 · Java", d: "도로별 차량 수로 정책 선택", tone: "team" }
+            - { t: "Unity 화면에 신호 반영", tone: "team" }
+        - label: "학습 데이터"
+          tone: "after"
+          steps:
+            - { t: "문제", d: "깨끗한 원본으로만 학습하면 화질이 낮은 Pi 카메라 입력과 맞지 않을 수 있음", tone: "bad" }
+            - { t: "차량 라벨 1,030개", d: "Pi 카메라 촬영 810개 · Unity 원본 220개", tone: "key" }
+            - { t: "YOLOv3 학습", d: "학부연구실 GPU(CUDA)", tone: "key" }
+      caption: "실제 도로가 아니라 Unity 화면을 촬영한 환경에서 검증했고, 인식은 Pi가 아니라 별도 컴퓨터에서 했습니다."
   sections:
     - title: "Troubleshooting"
       points:
@@ -39,12 +63,14 @@ case_summary:
       points:
         - "<strong>카메라 기반 인식</strong> · Raspberry Pi가 촬영한 영상을 imagezmq로 인식용 컴퓨터에 실시간 전송하고, OpenCV와 YOLOv3로 도로 영역별 차량 수를 계산합니다."
         - "<strong>학습 데이터 구성</strong> · 차량 1,030개를 라벨링했고, 그중 810개는 Raspberry Pi 카메라로 찍어 품질이 낮아진 이미지입니다. 실제 입력 장치의 화질 저하를 학습 데이터에 넣었습니다."
+        - "<strong>자원 확보</strong> · 학부연구실 GPU로 CUDA 학습을 했고, 학과사무실을 통해 Raspberry Pi 부품을 구했습니다."
         - "<strong>신호 정책</strong> · 인식 결과를 JSON으로 Java 서버에 보내면, 서버가 날짜와 시간대, 도로별 차량 수와 대기시간으로 정책을 선택합니다."
         - "<strong>시뮬레이션</strong> · Unity에서 출퇴근, 한적한 낮과 새벽의 차량 수·보행자 수·차량 속도를 다르게 구성하고, 한적한 새벽 예시에서 고정 정책과 지능형 정책의 평균 대기시간을 비교했습니다."
     - title: "나의 고민"
       points:
         - "<strong>모델 정확도만 보면 되는가</strong> · 영상 전송, 도로 영역 구분, 정책 판단, 평가 지표까지 함께 맞아야 시스템이 동작했습니다. 전체 흐름 관점에서 설계한 경험입니다."
-        - "<strong>어디까지 검증한 것인가</strong> · 실제 교차로가 아니라 Unity 시뮬레이션 화면을 촬영한 환경에서 확인했습니다."
+        - "<strong>어디까지가 내 기여인가</strong> · 3인 팀에서 데이터 라벨링, YOLOv3 학습, Raspberry Pi 설정과 영상 전송, 시연과 발표를 맡았습니다. Java 신호 정책 서버와 Unity 시뮬레이션은 팀원이 구현했습니다."
+        - "<strong>어디까지 검증한 것인가</strong> · 실제 교차로가 아니라 Unity 시뮬레이션 화면을 촬영한 환경에서 확인했습니다. 인식도 Raspberry Pi가 아니라 별도 컴퓨터에서 했습니다."
 ---
 ## 프로젝트 개요
 

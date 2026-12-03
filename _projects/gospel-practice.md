@@ -8,7 +8,7 @@ image: "https://raw.githubusercontent.com/77romin/gospel.letsgomin/main/docs/scr
 image_alt: "Gospel Choir Practice 데스크톱 개인 연습 화면"
 kind: "Web · Realtime Audio"
 period: "2026.09"
-role: "Full-stack Developer"
+role: "1인 개발 · 기획·구현·배포"
 focus: "멀티 디바이스 오디오 동기화"
 summary: "성가대 연습에서 관찰한 불편을 개인 연습과 합창 모드로 풀고, 대원 13명의 사용과 구두 후기를 확인한 웹 연습실입니다."
 stack: ["JavaScript", "Web Audio API", "WebSocket", "Node.js", "Supabase", "Vite", "Vercel"]
@@ -26,10 +26,57 @@ case_summary:
     - value: "사용 후 구두 후기"
       label: "현장에서 확인한 사용 경험"
       note: "설문·정량 효과 측정은 하지 않음"
+  scope:
+    - label: "내 담당"
+      text: "혼자 했습니다. 연습 현장에서 문제를 보고, 개인 연습·합창 모드를 만들고, 배포하고, 대원들의 사용 후 이야기를 들었습니다."
+  flows:
+    - title: "만들기 전과 후"
+      rows:
+        - label: "개인 연습 · 전"
+          tone: "before"
+          steps:
+            - { t: "지휘자" }
+            - { t: "유튜브 링크" }
+            - { t: "대원 각자 듣기", d: "파트가 섞인 음원뿐이라 내 파트만 들을 수 없음", tone: "out" }
+        - label: "개인 연습 · 후"
+          tone: "after"
+          steps:
+            - { t: "대원 휴대폰" }
+            - { t: "파트 선택", d: "합창·소프라노·알토·테너·바리톤", tone: "key" }
+            - { t: "구간으로 바로 이동", d: "다른 파트와 함께 익힘", tone: "out" }
+        - label: "합창 연습 · 전"
+          tone: "before"
+          steps:
+            - { t: "본당 앞 합창단" }
+            - { t: "뒤편 방송실", d: "MR을 틀러 오감" }
+            - { t: "흐름이 끊김", d: "익숙하지 않은 대원은 다른 파트에 끌려감", tone: "out" }
+        - label: "합창 연습 · 후"
+          tone: "after"
+          steps:
+            - { t: "지휘자 기기", d: "구간 지정" }
+            - { t: "같은 시작 시각 예약", tone: "key" }
+            - { t: "대원 기기 동시 재생", d: "방송실에 가지 않고 본당 앞에서 조작", tone: "out" }
+    - title: "합창 모드 재생 구조 · 전과 후"
+      rows:
+        - label: "개선 전"
+          tone: "before"
+          steps:
+            - { t: "지휘자 기기", d: "재생 신호만 전송" }
+            - { t: "각 기기", d: "신호를 받자마자 재생" }
+            - { t: "재생 중 위치 보정", d: "디코더가 다시 탐색" }
+            - { t: "소리 약 0.5초 어긋남", d: "재생 위치 숫자는 같아도 어긋나고, 보정 때 끊김", tone: "out" }
+        - label: "개선 후"
+          tone: "after"
+          steps:
+            - { t: "시계 보정", d: "왕복 지연으로 서버 시계 보정" }
+            - { t: "MP3 사전 디코딩", d: "재생 중 탐색 없앰" }
+            - { t: "공통 미래 시각 예약", d: "각 기기 Web Audio 시계로 변환", tone: "key" }
+            - { t: "진단 화면", d: "서버 위치·오디오 위치 · 시계 보정값·출력 지연", tone: "out" }
+      caption: "준비 시간 3초 → 1.5초(예약 준비 시간) · 성가대원 13명 사용 · 컴퓨터·iPhone 내장 스피커에서 체감 시작 지연 없음. 기기 간 오차는 정량 측정하지 않았고 Bluetooth는 검증하지 않았습니다."
   sections:
     - title: "Troubleshooting"
       points:
-        - "교회 설립기념예배 합창 연습에서 대원들이 다른 파트 소리에 끌려갔습니다. 개인 연습은 지휘자가 보낸 유튜브 링크에 의존했고, 합창 때는 MR을 틀기 위해 본당 앞과 뒤편 방송실을 오가야 했습니다."
+        - "교회 설립기념예배 합창 연습에서 대원들이 다른 파트 소리에 끌려갔습니다. 개인 연습은 지휘자가 보낸 유튜브 링크에 의존했는데, 파트가 섞인 합창 음원뿐이라 내 파트만 골라 들을 수 없었습니다. 합창 때는 MR을 틀기 위해 본당 앞과 뒤편 방송실을 오가야 해서 연습 흐름이 자주 끊겼습니다."
         - "합창 모드에서 재생 신호만 보내자, MacBook과 iPhone의 재생 위치가 같아도 실제 소리는 약 0.5초 어긋났습니다."
         - "재생 중에 위치를 반복해서 보정하면 디코더가 탐색을 다시 하면서 음악이 끊겼습니다."
     - title: "해결 방법"

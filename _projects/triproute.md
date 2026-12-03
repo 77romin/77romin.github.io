@@ -26,6 +26,23 @@ case_summary:
     - value: "로그인 없이 체험"
       label: "파리 4박 5일 데모"
       note: "저장과 공개 범위 관리는 Google 로그인 후"
+  flows:
+    - title: "경로 계산 · 전과 후"
+      rows:
+        - label: "개선 전"
+          tone: "before"
+          steps:
+            - { t: "대중교통 모드", d: "경유지 제한" }
+            - { t: "여러 장소를 한 번에 계산 불가" }
+            - { t: "목록과 지도 불일치", d: "장소 순서를 바꾸면 경로가 서로 맞지 않음", tone: "out" }
+        - label: "개선 후"
+          tone: "after"
+          steps:
+            - { t: "장소 순서 변경" }
+            - { t: "구간별로 나눠 계산", d: "순서를 바꾸면 즉시 재계산", tone: "key" }
+            - { t: "계산할 수 없는 구간", d: "직선으로 대체" }
+            - { t: "목록과 지도 일치", tone: "out" }
+      caption: "직선으로 대체한 구간은 실제 이동 경로가 아닙니다."
   sections:
     - title: "Troubleshooting"
       points:
