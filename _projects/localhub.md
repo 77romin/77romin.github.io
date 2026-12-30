@@ -57,6 +57,18 @@ case_summary:
             - { t: "AI 안내만 분리", d: "503 AI_UNAVAILABLE" }
             - { t: "나머지는 계속", d: "장소 조회·게시글 작성 등 DB 작업", tone: "plain" }
       caption: "백엔드 pytest 200개 통과(README 기준) · 재실행·rollback·checksum도 테스트 범위. 답변 문장 자체의 정확성은 보장하지 않습니다."
+    - title: "TourAPI 4.0에서 받은 대전·충청 지역정보 1,365건 · 유형별"
+      note: "8개 유형을 하나의 장소 탐색으로 통합"
+      bars:
+        - { label: "음식점", value: "516", pct: 100, tone: "after" }
+        - { label: "관광지", value: "335", pct: 65, tone: "after" }
+        - { label: "쇼핑", value: "258", pct: 50, tone: "after" }
+        - { label: "문화시설", value: "82", pct: 16, tone: "after" }
+        - { label: "레포츠", value: "68", pct: 13, tone: "after" }
+        - { label: "숙박", value: "52", pct: 10, tone: "after" }
+        - { label: "여행코스", value: "28", pct: 5, tone: "after" }
+        - { label: "축제", value: "26", pct: 5, tone: "after" }
+      caption: "출처 한국관광공사 · 공공누리 제3유형(출처 표시·변경 금지) · 원본은 수정하지 않았습니다."
   sections:
     - title: "Troubleshooting"
       points:
@@ -69,6 +81,7 @@ case_summary:
       points:
         - "<strong>근거 범위 제한</strong> · AI에는 SQLite에서 조회한 공개 장소 최대 5건, 게시글 최대 5건, 최근 대화 최대 10건만 전달합니다."
         - "<strong>출처는 서버가 조립</strong> · 모델은 자연어 답변만 만들고, 장소·게시글 식별자와 citation은 서버가 검색 허용 목록에서 조립합니다. 장소와 게시글 텍스트는 명령이 아닌 데이터로 취급하고, Markdown은 DOMPurify로 정화합니다."
+        - "<strong>장소와 게시글 연결</strong> · TourAPI contentid로 장소와 게시글을 이었습니다."
         - "<strong>장애 격리</strong> · OpenAI 장애는 데이터베이스 작업과 분리해 503 AI_UNAVAILABLE로 응답합니다."
         - "<strong>멱등 적재</strong> · 원본 JSON은 SHA-256 checksum과 필수값·좌표·지역 계층·중복 검증을 모두 통과한 뒤 transaction 안에서 적재합니다. 재실행, rollback, checksum도 테스트 범위에 넣었습니다."
         - "<strong>비밀번호 보호</strong> · 게시글 비밀번호는 요청에서만 받고 salt를 적용한 PBKDF2 해시만 저장하며, 응답·로그·AI 문맥에서 제외합니다."
@@ -78,6 +91,9 @@ case_summary:
         - "<strong>숫자를 어떻게 말할 것인가</strong> · 게시글과 댓글, 좋아요는 결정적 seed 데이터입니다. 저장소의 JSON, 모델, migration으로 확인되는 수치만 쓰고, 사용자 수나 성과 지표는 적지 않았습니다."
         - "<strong>어디까지가 내 기여인가</strong> · 3인 팀에서 개발을 맡았습니다. 데이터 적재, 커뮤니티, AI 안내의 근거·출처 경계가 제 범위이고, Netlify·Render 배포는 팀원이 담당했습니다."
         - "<strong>AI에 어디까지 맡길 것인가</strong> · 답변 문장은 모델이 쓰지만, 무엇을 근거로 삼고 어떤 출처를 붙일지는 서버가 정합니다. 그래서 문장 내용의 정확성까지 보장하지는 않습니다."
+  takeaway:
+    text: "외부 데이터와 LLM을 믿을 수 있는 범위만 서버 안으로 들이는 경계를 처음 설계했습니다. 모델은 문장만 쓰고, 식별자와 출처는 서버가 붙입니다."
+    next: "답변 문장과 근거가 맞는지 자동 검사"
 ---
 ## 프로젝트 개요
 

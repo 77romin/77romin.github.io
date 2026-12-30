@@ -22,6 +22,7 @@
       <ol class="flow-steps">{% for step in row.steps %}<li{% if step.tone %} class="flow-{{ step.tone }}"{% endif %}><strong>{{ step.t }}</strong>{% if step.d %}<span>{{ step.d }}</span>{% endif %}</li>{% endfor %}</ol>
     </div>
     {% endfor %}
+    {% if flow.bars %}<dl class="case-bars">{% for bar in flow.bars %}<div{% if bar.tone %} class="flow-{{ bar.tone }}"{% endif %}><dt>{{ bar.label }}</dt><dd><span style="width: {{ bar.pct }}%"></span><b>{{ bar.value }}</b></dd></div>{% endfor %}</dl>{% endif %}
     {% if flow.table %}<div class="case-table-wrap"><table class="case-table"><thead><tr>{% for cell in flow.table.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead><tbody>{% for tr in flow.table.rows %}<tr>{% for cell in tr %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
     {% if flow.caption %}<p class="case-flow-caption">{{ flow.caption }}</p>{% endif %}
   </figure>
@@ -34,5 +35,6 @@
     </section>
     {% endfor %}
   </div>
+  {% if case.takeaway %}<div class="case-takeaway"><p class="mini-label">역량으로 남은 것</p><p>{{ case.takeaway.text }}</p>{% if case.takeaway.next %}<p class="case-next"><strong>다음</strong> · {{ case.takeaway.next }}</p>{% endif %}</div>{% endif %}
   {% if record != '' %}<a class="case-detail-link" href="#technical-record">구현과 검증 기록 더 읽기 <span aria-hidden="true">↓</span></a>{% endif %}
 </section>
