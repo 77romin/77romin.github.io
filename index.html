@@ -8,10 +8,6 @@ description: "사람을 이끌던 장교가, 이제 AI를 이끕니다. 개발�
     <div class="profile-copy reveal is-visible">
       <span class="hello">안녕하세요, {{ profile.name }}입니다</span>
       <h1>{{ profile.headline }}</h1>
-      <div class="contact-links">
-        <a href="mailto:{{ profile.email }}">{% include icon-gmail.html %}{{ profile.email }}</a>
-        <a href="{{ profile.github }}" target="_blank" rel="noreferrer">{% include icon-github.html %}GitHub</a>
-      </div>
     </div>
     <div class="profile-image reveal is-visible">
       <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }}의 프로필 사진" width="320" height="320">
