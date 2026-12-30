@@ -58,6 +58,17 @@ case_summary:
         - { label: "MRR · 질문 그대로", value: "0.09", pct: 9, tone: "before" }
         - { label: "MRR · 한국어 질의", value: "0.36", pct: 36, tone: "after" }
       caption: "목표 0.80에는 아직 못 미칩니다."
+  architecture:
+    title: "아키텍처"
+    legend_mine: "recall을 올린 단계"
+    groups:
+      - arrows: true
+        nodes:
+          - { n: "사용자", d: "vi · en · zh · ko" }
+          - { n: "FastAPI", d: "Python 3.12", via: "SSE" }
+          - { n: "질의 번역", d: "qwen3.8-flash", via: "LLM", tone: "mine" }
+          - { n: "lite 검색", d: "AutoRAG Agent · dense + BM25", via: "ko query" }
+          - { n: "답변 생성", d: "qwen3.7-plus", via: "근거" }
   sections:
     - title: "Troubleshooting"
       points:

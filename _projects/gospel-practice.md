@@ -82,6 +82,25 @@ case_summary:
           - ["위치 맞춘 뒤", "신호를 받는 즉시 재생", "약 0.5초"]
           - ["개선 후", "미리 디코딩, 1.5초 뒤 공통 시각에 예약 재생", "내장 스피커에서 체감 차이 없음"]
       caption: "기기 간 오차를 계측기로 재지는 않았습니다. Bluetooth 출력은 검증 전입니다."
+  architecture:
+    title: "아키텍처 · 1인 개발"
+    legend_mine: "동기화 핵심"
+    groups:
+      - label: "재생 동기화"
+        tone: "mine"
+        arrows: true
+        nodes:
+          - { n: "지휘자 기기", d: "재생 · 정지" }
+          - { n: "Supabase Realtime", d: "startAt · stopAt", via: "transport", tone: "mine" }
+          - { n: "단원 기기 × N", d: "Web Audio", via: "예약 시각", tone: "mine" }
+      - label: "Supabase"
+        nodes:
+          - { n: "choir_clock", d: "시계 보정", tone: "mine" }
+          - { n: "Auth · DB", d: "지휘자 · 구간" }
+      - label: "정적 배포"
+        nodes:
+          - { n: "Vite → Vercel", d: "Route 53 서브도메인" }
+          - { n: "음원", d: "무음 MP4 1개 + 파트별 MP3 5개" }
   sections:
     - title: "Troubleshooting"
       points:

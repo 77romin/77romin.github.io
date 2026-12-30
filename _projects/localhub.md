@@ -69,6 +69,26 @@ case_summary:
         - { label: "여행코스", value: "28", pct: 5, tone: "after" }
         - { label: "축제", value: "26", pct: 5, tone: "after" }
       caption: "출처 한국관광공사 · 공공누리 제3유형(출처 표시·변경 금지) · 원본은 수정하지 않았습니다."
+  architecture:
+    title: "아키텍처 · 정적 원본 → 검증된 SQLite → API → 사용자·AI"
+    legend_team: "팀원"
+    groups:
+      - arrows: true
+        nodes:
+          - { n: "TourAPI 4.0", d: "JSON 8개" }
+          - { n: "seed 검증", d: "멱등 · rollback", via: "checksum", tone: "mine" }
+          - { n: "SQLite", d: "WAL · 11 tables", via: "INSERT", tone: "mine" }
+          - { n: "FastAPI", d: "커뮤니티 · AI · Render는 팀원 배포", via: "query", tone: "mine" }
+          - { n: "Vue 3", d: "Netlify · 팀원 배포", tone: "team" }
+      - label: "AI에 넘기는 것 · 서버가 정함 → OpenAI Responses API"
+        tone: "mine"
+        nodes:
+          - { n: "공개 장소 ≤5", d: "SQLite 검색", tone: "mine" }
+          - { n: "게시글 ≤5", d: "공개 필드만", tone: "mine" }
+          - { n: "최근 대화 ≤10", d: "session 소유", tone: "mine" }
+          - { n: "출처", d: "서버가 조립", tone: "mine" }
+    mine: ["데이터 검증·적재", "커뮤니티", "AI 안내의 근거·출처 경계"]
+    team: ["배포 (Netlify · Render)"]
   sections:
     - title: "Troubleshooting"
       points:

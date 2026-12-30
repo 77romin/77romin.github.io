@@ -1,19 +1,8 @@
-{% assign case = page.case_summary %}
-<section class="case-summary section-shell section-narrow" aria-labelledby="case-summary-title">
-  <div class="case-summary-heading">
-    <p class="mini-label">프로젝트 이야기</p>
-    <h2 id="case-summary-title">{{ case.title }}</h2>
-  </div>
-  {% if case.scope %}<div class="case-scope">{% for item in case.scope %}<p><strong>{{ item.label }}</strong> · {{ item.text }}</p>{% endfor %}</div>{% endif %}
-  <dl class="case-outcomes">
-    {% for outcome in case.outcomes %}
-    <div>
-      <dt>{{ outcome.label }}</dt>
-      <dd>{{ outcome.value }}<span>{{ outcome.note }}</span></dd>
-    </div>
-    {% endfor %}
-  </dl>
-  {% for flow in case.flows %}
+{% assign case = page.case_summary %}{% assign arch = case.architecture %}
+{% comment %} Sort each figure into the part of the story it belongs to: flow diagrams explain the fix, bars and tables show the result. {% endcomment %}
+{% assign arch_figs = '' %}{% assign fix_figs = '' %}{% assign result_figs = '' %}
+{% for flow in case.flows %}
+{% capture fig %}
   <figure class="case-flow">
     <figcaption><strong>{{ flow.title }}</strong>{% if flow.note %}<span>{{ flow.note }}</span>{% endif %}</figcaption>
     {% for row in flow.rows %}
@@ -26,15 +15,59 @@
     {% if flow.table %}<div class="case-table-wrap"><table class="case-table"><thead><tr>{% for cell in flow.table.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead><tbody>{% for tr in flow.table.rows %}<tr>{% for cell in tr %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
     {% if flow.caption %}<p class="case-flow-caption">{{ flow.caption }}</p>{% endif %}
   </figure>
-  {% endfor %}
-  <div class="case-sections">
-    {% for section in case.sections %}
-    <section class="case-section">
-      <h3><span aria-hidden="true">0{{ forloop.index }}</span>{{ section.title }}</h3>
-      {% if section.points %}<ul>{% for point in section.points %}<li>{{ point }}</li>{% endfor %}</ul>{% else %}<p>{{ section.text }}</p>{% endif %}
-    </section>
-    {% endfor %}
+{% endcapture %}
+{% assign place = flow.place %}{% unless place %}{% if flow.rows %}{% assign place = 'solution' %}{% else %}{% assign place = 'result' %}{% endif %}{% endunless %}
+{% if place == 'architecture' %}{% assign arch_figs = arch_figs | append: fig %}{% elsif place == 'solution' %}{% assign fix_figs = fix_figs | append: fig %}{% else %}{% assign result_figs = result_figs | append: fig %}{% endif %}
+{% endfor %}
+<section class="case-summary section-shell section-narrow" aria-labelledby="case-summary-title">
+  <div class="case-summary-heading">
+    <p class="mini-label">프로젝트 이야기</p>
+    <h2 id="case-summary-title">{{ case.title }}</h2>
   </div>
-  {% if case.takeaway %}<div class="case-takeaway"><p class="mini-label">역량으로 남은 것</p><p>{{ case.takeaway.text }}</p>{% if case.takeaway.next %}<p class="case-next"><strong>다음</strong> · {{ case.takeaway.next }}</p>{% endif %}</div>{% endif %}
+  {% if case.scope %}{% unless arch.mine %}<div class="case-scope">{% for item in case.scope %}<p><strong>{{ item.label }}</strong> · {{ item.text }}</p>{% endfor %}</div>{% endunless %}{% endif %}
+  {% if arch %}
+  <figure class="case-flow case-arch">
+    <figcaption><strong>{{ arch.title }}</strong><span class="arch-legend"><i class="arch-swatch-mine"></i>{{ arch.legend_mine | default: '내가 만든·연동한 부분' }}{% if arch.legend_team %}<i class="arch-swatch-team"></i>{{ arch.legend_team }}{% endif %}</span></figcaption>
+    {% for group in arch.groups %}
+    <div class="arch-group arch-{{ group.tone | default: 'plain' }}">
+      {% if group.label %}<p class="arch-label">{{ group.label }}</p>{% endif %}
+      <ol class="arch-nodes{% if group.arrows %} arch-arrows{% endif %}">{% for node in group.nodes %}<li{% if node.tone %} class="arch-{{ node.tone }}"{% endif %}>{% if node.via %}<em>{{ node.via }}</em>{% endif %}<strong>{{ node.n }}</strong>{% if node.d %}<span>{{ node.d }}</span>{% endif %}</li>{% endfor %}</ol>
+    </div>
+    {% endfor %}
+    {% if arch.mine %}
+    <dl class="arch-roles">
+      <div><dt>내 담당</dt><dd>{% for item in arch.mine %}<span>{{ item }}</span>{% endfor %}</dd></div>
+      {% if arch.team %}<div class="arch-roles-team"><dt>팀원 담당</dt><dd>{% for item in arch.team %}<span>{{ item }}</span>{% endfor %}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+  </figure>
+  {% endif %}
+  {{ arch_figs }}
+  <div class="case-sections">
+    <section class="case-block">
+      <div class="case-section"><h3><span aria-hidden="true">01</span>문제 정의</h3><ul>{% for point in case.sections[0].points %}<li>{{ point }}</li>{% endfor %}</ul></div>
+    </section>
+    <section class="case-block">
+      <div class="case-section"><h3><span aria-hidden="true">02</span>해결 방법</h3><ul>{% for point in case.sections[1].points %}<li>{{ point }}</li>{% endfor %}</ul></div>
+      {{ fix_figs }}
+    </section>
+    {% if case.outcomes or result_figs != '' %}
+    <section class="case-block">
+      <div class="case-section"><h3><span aria-hidden="true">03</span>결과</h3>
+        <dl class="case-outcomes">{% for outcome in case.outcomes %}<div><dt>{{ outcome.label }}</dt><dd>{{ outcome.value }}<span>{{ outcome.note }}</span></dd></div>{% endfor %}</dl>
+      </div>
+      {{ result_figs }}
+    </section>
+    {% endif %}
+    <section class="case-block">
+      <div class="case-section"><h3><span aria-hidden="true">04</span>역량으로 남은 것</h3>
+        <div>
+          {% if case.takeaway %}<p class="case-takeaway">{{ case.takeaway.text }}</p>{% endif %}
+          {% if case.sections[2] %}<p class="case-sub">한계와 고민</p><ul>{% for point in case.sections[2].points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+          {% if case.takeaway.next %}<p class="case-next"><strong>다음</strong> · {{ case.takeaway.next }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+  </div>
   {% if record != '' %}<a class="case-detail-link" href="#technical-record">구현과 검증 기록 더 읽기 <span aria-hidden="true">↓</span></a>{% endif %}
 </section>

@@ -56,6 +56,7 @@ case_summary:
         - { label: "시세 14개·분석 보강", value: "3.388초", pct: 58 }
       caption: "보강 단계는 화면을 막지 않고 뒤에서 채웁니다. 첫 실행의 전체 최신화 시간은 비슷합니다."
     - title: "어댑터로 연동한 Open API 5곳"
+      place: "solution"
       note: "화면은 공통 모델만, 증권사 응답은 어댑터 안에"
       table:
         head: ["Open API", "가져오는 것", "다르게 다룬 제약"]
@@ -66,6 +67,27 @@ case_summary:
           - ["Open DART", "공시 90일", "–"]
           - ["Alpha Vantage", "미국 뉴스·배당", "무료 하루 25회 → 24시간 캐시"]
       caption: "개인 도구라 사용자는 저 한 명이고, 투자 추천 기능이 아닙니다."
+  architecture:
+    title: "아키텍처 · 화면은 공통 모델만, 증권사 응답은 어댑터 안에"
+    legend_mine: "내가 연동한 Open API"
+    groups:
+      - arrows: true
+        nodes:
+          - { n: "터미널", d: "keyboard · vim" }
+          - { n: "Bubble Tea", d: "Model–Update–View", via: "TUI" }
+          - { n: "Service", d: "공통 도메인", via: "ports" }
+      - label: "LOCAL"
+        nodes:
+          - { n: "SQLite", d: "스냅샷 · 캔들" }
+          - { n: "Keychain", d: "키 · 토큰" }
+      - label: "Open API · REST / OAuth 어댑터 5개"
+        tone: "mine"
+        nodes:
+          - { n: "Kiwoom REST", d: "국내 · 미국 · 급등", tone: "mine" }
+          - { n: "NAMUH PLUG", d: "국내 · 해외 잔고", tone: "mine" }
+          - { n: "NAVER API HUB", d: "국내 뉴스", tone: "mine" }
+          - { n: "Open DART", d: "공시 90일", tone: "mine" }
+          - { n: "Alpha Vantage", d: "미국 뉴스 · 배당", tone: "mine" }
   sections:
     - title: "Troubleshooting"
       points:

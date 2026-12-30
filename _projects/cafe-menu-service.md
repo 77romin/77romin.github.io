@@ -89,6 +89,19 @@ case_summary:
           - ["일별·월별 매출", "주문 생성일 기준", "배송일(deliveryDate) 기준"]
           - ["주문 합계", "삭제한 품목 금액이 남음", "삭제 품목 제외"]
           - ["집계 근거 확인", "합계 숫자만 표시", "막대 클릭 시 세부 주문 모달"]
+  architecture:
+    title: "아키텍처 · 프론트 1명 · 백엔드 4명"
+    legend_mine: "내가 만든 부분"
+    legend_team: "팀원"
+    groups:
+      - arrows: true
+        nodes:
+          - { n: "고객 · 관리자", d: "browser" }
+          - { n: "Next.js 16", d: "React · TypeScript", via: "HTTPS", tone: "mine" }
+          - { n: "Spring Boot 4", d: "JPA · Java 25", via: "REST · SSE", tone: "team" }
+          - { n: "MySQL 8.4", d: "local · Docker Compose", via: "JPQL", tone: "team" }
+    mine: ["고객 주문 화면", "관리자 상품·주문·재고·매출 화면", "매출 집계 기준 수정", "주문 합계 수정", "경로·CORS·상태 통일", "백엔드 코드 리뷰"]
+    team: ["Users", "Orders·통계", "OrderProduct·SSE 알림", "Product·전역 설정"]
   sections:
     - title: "Troubleshooting"
       points:

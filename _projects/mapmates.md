@@ -79,6 +79,39 @@ case_summary:
             - { t: "GitHub Actions", d: "SSH로 서버 접속" }
             - { t: "첫 배포 실패", d: "키 줄 끝 CR 문자", tone: "bad" }
             - { t: "CR 제거 후", d: "자동 배포 37회 성공", tone: "out" }
+  architecture:
+    title: "아키텍처 · 서버 한 대, 컨테이너 세 개, Open API 7곳"
+    legend_team: "팀원·외부"
+    groups:
+      - label: "요청 경로 · AWS EC2 · Docker Compose"
+        tone: "mine"
+        arrows: true
+        nodes:
+          - { n: "브라우저", d: "Vue 3 · Leaflet" }
+          - { n: "Caddy", d: "TLS · proxy", via: "HTTPS", tone: "mine" }
+          - { n: "Spring Boot 4", d: "팀원과 공동 구현", via: "/api", tone: "mine" }
+          - { n: "MySQL 8", d: "22 tables", via: "SQL" }
+      - label: "배포"
+        tone: "mine"
+        arrows: true
+        nodes:
+          - { n: "GitHub Actions", d: "main → deploy", tone: "mine" }
+          - { n: "AWS EC2", d: "Docker Compose · 컨테이너 3개", via: "SSH", tone: "mine" }
+      - label: "Open API · 서버에서 내가 연동"
+        tone: "mine"
+        nodes:
+          - { n: "Google", d: "OAuth 2.0", tone: "mine" }
+          - { n: "Kakao", d: "OAuth 2.0", tone: "mine" }
+          - { n: "SMTP", d: "인증 메일", tone: "mine" }
+          - { n: "SSAFY GMS", d: "LLM · 챗봇", tone: "mine" }
+      - label: "Open API · 브라우저 · 팀원 연동"
+        tone: "team"
+        nodes:
+          - { n: "OSM", d: "지도 타일", tone: "team" }
+          - { n: "Photon", d: "해외 장소 검색", tone: "team" }
+          - { n: "Wikidata", d: "장소 보강", tone: "team" }
+    mine: ["매칭 엔진 E0–E3", "동행 찾기 화면", "캐리어 챗봇", "회원·인증·소셜 로그인", "수락·완료·동시성", "평가·여행 여권", "신고·관리자", "서버 배포"]
+    team: ["일정과 지도", "모집글·동행 요청", "말로 찾기·추천 문장(LLM)", "홈·모집 화면"]
   sections:
     - title: "Troubleshooting"
       points:

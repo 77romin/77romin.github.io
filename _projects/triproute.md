@@ -43,6 +43,18 @@ case_summary:
             - { t: "계산할 수 없는 구간", d: "직선으로 대체" }
             - { t: "목록과 지도 일치", tone: "out" }
       caption: "직선으로 대체한 구간은 실제 이동 경로가 아닙니다."
+  architecture:
+    title: "아키텍처"
+    legend_mine: "직접 풀어야 했던 지점"
+    groups:
+      - arrows: true
+        nodes:
+          - { n: "브라우저", d: "데모는 로그인 없이" }
+          - { n: "Next.js 16", d: "TypeScript · Vercel 배포", tone: "mine" }
+          - { n: "Supabase", d: "PostgreSQL · Google 로그인", tone: "mine" }
+      - label: "외부 API"
+        nodes:
+          - { n: "Google Maps API", d: "지도 · 이동 경로 5가지", tone: "mine" }
   sections:
     - title: "Troubleshooting"
       points:
@@ -63,6 +75,8 @@ case_summary:
         - "<strong>무엇을 좋은 여행 계획으로 볼 것인가</strong> · 랭킹은 좋아요보다 복사 횟수를 우선하고, 동률일 때 좋아요 수를 비교합니다. 보기 좋은 계획보다 다음 여행의 출발점으로 다시 쓰인 계획을 위에 두었습니다."
         - "<strong>로그인 전에 무엇을 보여줄 것인가</strong> · 로그인하지 않아도 데모 여행과 핵심 기능을 써 볼 수 있게 했습니다."
         - "<strong>직선으로 대체한 경로</strong> · 직선은 실제 이동 경로가 아니라는 한계가 있습니다."
+  takeaway:
+    text: "하루 안에 기획부터 배포까지 마치면서, 지도·데이터·배포에서 막힌 지점을 원인별로 하나씩 풀었습니다."
 ---
 ## 프로젝트 개요
 
