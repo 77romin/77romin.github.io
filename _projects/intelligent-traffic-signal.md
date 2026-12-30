@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/intelligent-traffic-signal.png"
+arch_diagram_size: "1040x310"
 title: "Intelligent Traffic Signal"
 order: 8
 featured: false

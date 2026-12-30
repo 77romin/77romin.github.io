@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/herrag.png"
+arch_diagram_size: "1040x540"
 title: "HERRAG"
 order: 3
 home_order: 3

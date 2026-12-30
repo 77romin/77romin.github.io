@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/mapmates.png"
+arch_diagram_size: "1140x540"
 title: "너랑 갈.지도 · withYouMap"
 order: 0
 home_order: 1

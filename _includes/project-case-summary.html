@@ -25,15 +25,10 @@
     <h2 id="case-summary-title">{{ case.title }}</h2>
   </div>
   {% if case.scope %}{% unless arch.mine %}<div class="case-scope">{% for item in case.scope %}<p><strong>{{ item.label }}</strong> · {{ item.text }}</p>{% endfor %}</div>{% endunless %}{% endif %}
-  {% if arch %}
+  {% if page.arch_diagram %}{% assign wh = page.arch_diagram_size | split: 'x' %}
   <figure class="case-flow case-arch">
-    <figcaption><strong>{{ arch.title }}</strong><span class="arch-legend"><i class="arch-swatch-mine"></i>{{ arch.legend_mine | default: '내가 만든·연동한 부분' }}{% if arch.legend_team %}<i class="arch-swatch-team"></i>{{ arch.legend_team }}{% endif %}</span></figcaption>
-    {% for group in arch.groups %}
-    <div class="arch-group arch-{{ group.tone | default: 'plain' }}">
-      {% if group.label %}<p class="arch-label">{{ group.label }}</p>{% endif %}
-      <ol class="arch-nodes{% if group.arrows %} arch-arrows{% endif %}">{% for node in group.nodes %}<li{% if node.tone %} class="arch-{{ node.tone }}"{% endif %}>{% if node.via %}<em>{{ node.via }}</em>{% endif %}<strong>{{ node.n }}</strong>{% if node.d %}<span>{{ node.d }}</span>{% endif %}</li>{% endfor %}</ol>
-    </div>
-    {% endfor %}
+    <figcaption><strong>{{ arch.title | default: '아키텍처' }}</strong>{% if arch %}<span class="arch-legend"><i class="arch-swatch-mine"></i>{{ arch.legend_mine | default: '내가 만든·연동한 부분' }}{% if arch.legend_team %}<i class="arch-swatch-team"></i>{{ arch.legend_team }}{% endif %}</span>{% endif %}</figcaption>
+    <a class="arch-scroll" href="{{ page.arch_diagram | relative_url }}" title="크게 보기"><img src="{{ page.arch_diagram | relative_url }}" alt="{{ page.title }} 아키텍처 다이어그램" width="{{ wh[0] }}" height="{{ wh[1] }}" loading="lazy"></a>
     {% if arch.mine %}
     <dl class="arch-roles">
       <div><dt>내 담당</dt><dd>{% for item in arch.mine %}<span>{{ item }}</span>{% endfor %}</dd></div>
@@ -41,8 +36,7 @@
     </dl>
     {% endif %}
   </figure>
-  {% endif %}
-  {{ arch_figs }}
+  {% else %}{{ arch_figs }}{% endif %}
   <div class="case-sections">
     <section class="case-block">
       <div class="case-section"><h3><span aria-hidden="true">01</span>문제 정의</h3><ul>{% for point in case.sections[0].points %}<li>{{ point }}</li>{% endfor %}</ul></div>

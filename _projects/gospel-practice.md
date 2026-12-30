@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/gospel-practice.png"
+arch_diagram_size: "1040x540"
 title: "Gospel Choir Practice"
 order: 6
 featured: true

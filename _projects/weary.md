@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/weary.png"
+arch_diagram_size: "1040x310"
 title: "!WEARy"
 order: 1
 featured: true

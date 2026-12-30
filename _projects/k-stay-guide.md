@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/k-stay-guide.png"
+arch_diagram_size: "1000x310"
 title: "K-Stay Guide"
 order: 0.5
 featured: true

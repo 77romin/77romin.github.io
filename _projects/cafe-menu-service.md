@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/cafe-menu-service.png"
+arch_diagram_size: "1000x310"
 title: "카페 메뉴 관리 서비스"
 order: 5
 featured: true

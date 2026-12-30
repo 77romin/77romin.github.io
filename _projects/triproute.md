@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/triproute.png"
+arch_diagram_size: "1000x540"
 title: "TripRoute"
 order: 4
 featured: true

@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/localhub.png"
+arch_diagram_size: "1000x540"
 title: "LocalHub"
 order: 7
 featured: true

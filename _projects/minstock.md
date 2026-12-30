@@ -1,4 +1,6 @@
 ---
+arch_diagram: "/assets/img/projects/arch/minstock.png"
+arch_diagram_size: "1000x540"
 title: "Minstock"
 order: 2
 home_order: 2
