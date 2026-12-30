@@ -53,6 +53,9 @@ img { display: block; max-width: 100%; }
 .brand-icon-github { color: #181717; }
 .profile-image { flex: none; width: 250px; height: 250px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); border-radius: 50%; box-shadow: 0 8px 30px rgba(0,0,0,.05); }
 .profile-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.profile-image { position: relative; }
+.profile-image .profile-image-past { position: absolute; inset: 0; object-position: center; opacity: 0; animation: profile-swap 12s ease-in-out infinite; }
+@keyframes profile-swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 .content-section { padding: 90px 0 100px; border-bottom: 1px solid var(--line); }
 .muted-section { background: rgba(250,250,250,.72); }
@@ -316,7 +319,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .about-hero,.about-profile,.project-hero-grid,.project-content-grid { grid-template-columns: minmax(0,1fr); }.about-hero { gap: 30px; }.about-profile { gap: 40px; }.about-image { width: min(100%,360px); margin-inline: auto; }.principle-grid { grid-template-columns: 1fr; }.skill-row { grid-template-columns: 1fr; gap: 12px; }.timeline-row { grid-template-columns: 56px 1fr; gap: 8px 16px; }.timeline-row time { grid-column: 1 / -1; }.timeline-logo { width: 56px; height: 56px; }.project-hero { padding: 42px 0 54px; }.back-link { margin-bottom: 38px; }.project-hero-grid { gap: 30px; }.project-hero-copy h1 { font-size: 42px; overflow-wrap: anywhere; }.project-lede { font-size: 15px; }.project-stack { position: static; }.project-content-grid { gap: 16px; padding-block: 42px; }.prose { padding: 30px 24px 36px; }.prose h1 { font-size: 28px; }.prose h2 { padding-top: 34px; margin-top: 34px; font-size: 24px; }.prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; white-space: nowrap; }.footer-shell { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
 
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; }.profile-image-past { animation: none !important; } }
 
 .activity-link { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; white-space: nowrap; }
 
