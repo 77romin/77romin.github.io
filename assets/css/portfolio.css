@@ -148,7 +148,7 @@ img { display: block; max-width: 100%; }
 .about-hero h1 span { color: var(--accent-ink); }
 .about-intro > p { color: var(--muted); font-size: 16px; }
 .button-row { display: flex; gap: 10px; margin-top: 26px; }
-.about-intro .button { display: inline-flex; align-items: center; gap: 8px; }.about-intro .button-primary .brand-icon { color: #fff; }
+.about-intro .button { display: inline-flex; align-items: center; gap: 8px; }.about-intro .button-primary .brand-icon { box-sizing: content-box; width: 13px; height: 13px; padding: 4px; background: #fff; border-radius: 50%; }.about-intro .button-primary { padding-block: 8px; }
 .button { padding: 10px 16px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-weight: 650; }
 .button-primary { background: var(--blue); color: #fff; border-color: var(--accent-ink); }
 .section { padding: 90px 0; }
