@@ -54,5 +54,7 @@
   description: "컴퓨터소프트웨어를 전공하고 Raspberry Pi와 객체 탐지를 활용한 지능형 교통 신호 시스템으로 졸업작품 전시회 우수상을 수상했습니다."
   tags: ["Computer Science", "Capstone", "Award"]
   label: "KWU"
+  link: "/projects/intelligent-traffic-signal/"
+  link_label: "프로젝트 보기"
   logo: "/assets/img/organizations/kwangwoon-university.jpg"
   logo_class: "logo-kwu"
